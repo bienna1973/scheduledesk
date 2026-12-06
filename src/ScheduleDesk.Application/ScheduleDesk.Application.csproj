@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><ProjectReference Include="../ScheduleDesk.Domain/ScheduleDesk.Domain.csproj"/><ProjectReference Include="../ScheduleDesk.Scheduling/ScheduleDesk.Scheduling.csproj"/></ItemGroup>  <ItemGroup>
+    <InternalsVisibleTo Include="ScheduleDesk.MspdiPilot.Cli" />
+    <InternalsVisibleTo Include="ScheduleDesk.Persistence.Tests" />
+    <InternalsVisibleTo Include="ScheduleDesk.Tests" />
+  </ItemGroup>
+</Project>

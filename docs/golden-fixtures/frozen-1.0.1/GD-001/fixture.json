@@ -1,0 +1,205 @@
+{
+  "fixtureId": "GD-001",
+  "fixtureSchema": "GoldenFixture-1.0.1",
+  "fixtureStatus": "Frozen",
+  "request": {
+    "requestSchemaVersion": "ScheduleCalculationRequest-1.0.0",
+    "projectId": "d1000000-0000-4000-8000-000000000001",
+    "scheduleVersionId": "b0b74b7e-91ff-5c9e-8503-ef88d2f2e1f8",
+    "sourceVersionKind": "SyntheticV0",
+    "sourceContentHash": null,
+    "purpose": "Baseline",
+    "rulesVersion": "CORE-M0-01-BASELINE-P0-1.0.0",
+    "supportProfileId": "BASELINE-CORE-A",
+    "supportProfileVersion": "1.0.0",
+    "hashProfileVersion": "1.0.1",
+    "projectTimeZoneId": "Asia/Shanghai",
+    "timeZoneRulesVersion": null,
+    "instantQuantum": "Int64Seconds",
+    "durationQuantum": "Int64Seconds",
+    "lagQuantum": "Int64Seconds",
+    "projectEarliestStart": {
+      "localDateTime": "2027-01-04T08:00:00+08:00",
+      "utcEpochSeconds": 1799020800,
+      "sourcePrecision": "minute-as-written-in-existing-case-spec",
+      "originalOffset": "+08:00",
+      "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+      "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+    },
+    "calendarCoverageStart": "2027-01-03T00:00:00+08:00",
+    "calendarCoverageEndExclusive": "2027-01-15T00:00:00+08:00",
+    "dataDate": null,
+    "calendars": [
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarKey": "C24",
+        "revisionId": "cb065a89-d86b-5ddc-95db-cdc704155438",
+        "revisionIdentityKind": "SyntheticStableFixtureIdentity",
+        "timeZoneId": "Asia/Shanghai",
+        "ruleDefinitionFromExistingCaseSpec": {
+          "kind": "continuous",
+          "weeklyPattern": "all days, 00:00-24:00"
+        },
+        "coverageStart": "2027-01-03T00:00:00+08:00",
+        "coverageEndExclusive": "2027-01-15T00:00:00+08:00",
+        "resolvedWorkIntervals": [
+          {
+            "startLocalInclusive": "2027-01-03T00:00:00+08:00",
+            "endLocalExclusive": "2027-01-15T00:00:00+08:00",
+            "startUtcEpochSeconds": 1798905600,
+            "endUtcEpochSeconds": 1799942400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          }
+        ],
+        "contentHash": "sha256:40401b4911b6dd95946e4976c596590446f0fdbdc3a27685e807629a012fd1cc",
+        "sourceArtifactRef": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "resolutionStatus": "RESOLVED_FOR_FINITE_SYNTHETIC_FIXED_OFFSET_RANGE_ONLY",
+        "calendarRuleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "coverageStartUtcEpochSeconds": 1798905600,
+        "coverageEndExclusiveUtcEpochSeconds": 1799942400,
+        "utcOffsetProcessingBasis": "Explicit +08:00 from case specification; local-to-UTC conversion uses fixed offset arithmetic (subtract 28,800 seconds); intervals are half-open [start,end); no TZDB/system-zone conversion.",
+        "sourceRecordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "syntheticSourceRecord": {
+          "recordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+          "recordKind": "SyntheticCalendarDefinition",
+          "recordRevisionId": "e63cbca0-28a6-5a9c-b600-5aeb08be36c6",
+          "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+          "sourceReference": {
+            "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+            "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+          },
+          "recordScope": "Fixture-only derivation; not an external/project evidence record",
+          "notExternalEvidence": true
+        },
+        "contentHashProfile": "SYNTHETIC-RESOLVED-CALENDAR-CONTENT-v1 (fixture-local; not the approved CORE CanonicalHashProfile)",
+        "contentHashCanonicalization": "UTF-8 without BOM; JSON object keys sorted lexicographically; compact separators comma/colon; UTF-8 strings; intervals kept in ascending startUtcEpochSeconds order; SHA-256 over selected content fields listed in CORE-M0-01-BASELINE-CONTRACT-R2-DRAFT.md."
+      }
+    ],
+    "activities": [
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "activityRevisionId": "e8ebc8df-91a4-55f8-9503-f42bf2bda879",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "1.0",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-001/activities/A/duration",
+          "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+          "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+        },
+        "calculationDurationSeconds": 28800,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+        "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+      },
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "activityRevisionId": "71c16eab-90e6-5331-97a3-c057b4ca97c8",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "0.5",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-001/activities/B/duration",
+          "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+          "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+        },
+        "calculationDurationSeconds": 14400,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+        "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+      }
+    ],
+    "relationships": [
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "revisionId": "2a0e639b-8296-5c08-a522-4f9ddb1fe78c",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000001",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "FS",
+        "lagSeconds": 0,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "scope": "CpmLogic",
+        "sourceArtifactRef": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+        "originalLag": {
+          "value": "0",
+          "unit": "Minute",
+          "conversionBasis": {
+            "secondsPerUnitNumerator": 60,
+            "secondsPerUnitDenominator": 1,
+            "calculation": "exact decimal value × 60; require integral Int64 seconds; checked range; no rounding"
+          },
+          "sourceFieldPath": "fixture/GD-001/relationships/b3000000-0000-4000-8000-000000000001/lag",
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+          "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+        },
+        "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+      }
+    ],
+    "constraints": [
+      {
+        "constraintId": "d3000000-0000-4000-8000-000000000001",
+        "revisionId": "0d180c19-e1e1-5833-98df-964abab170d3",
+        "kind": "SNET",
+        "instant": {
+          "localDateTime": "2027-01-05T08:00:00+08:00",
+          "utcEpochSeconds": 1799107200,
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "originalOffset": "+08:00"
+        },
+        "strength": "HardLowerBound",
+        "sourceRecordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+        "sourceArtifactRef": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+        "appliesToTaskId": "a2000000-0000-4000-8000-000000000001",
+        "sourceRevisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+      }
+    ],
+    "analysisTargets": [
+      {
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "targetTaskId": "a2000000-0000-4000-8000-000000000002",
+        "endpoint": "Finish",
+        "targetDate": null,
+        "targetSourceRef": {
+          "kind": "SyntheticGoldenCaseDefinition",
+          "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md#GD-001",
+          "artifactId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+          "revisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270"
+        },
+        "anchorBasis": "EarliestAchievableEndpoint",
+        "targetSource": "Analysis"
+      }
+    ],
+    "actuals": [],
+    "remainingWorkRecords": [],
+    "excludedInputs": [],
+    "scheduleVersionIdentityKind": "SyntheticStableFixtureIdentity",
+    "timeBasis": "BaselineNetwork",
+    "timeZoneResolution": {
+      "requestedZoneId": "Asia/Shanghai",
+      "timeZoneRulesVersion": null,
+      "resolutionBasis": "All case instants and resolved intervals use the explicit +08:00 offset in the existing synthetic case definition; UTC epoch seconds are computed by fixed-offset arithmetic; no runtime TZDB lookup is used.",
+      "zoneRuleBlocker": "Asia/Shanghai IANA/TZDB rules version is not pinned; this fixed-offset fixture does not claim general timezone-rule reproducibility."
+    },
+    "constraintAuthority": "Request.constraints is the sole authoritative constraint collection; each item carries appliesToTaskId. Activities do not embed duplicate constraint arrays.",
+    "syntheticSourceRecords": [
+      {
+        "recordId": "0f51bd8f-b0a5-54bb-885d-e27fe0660669",
+        "revisionId": "cb2202db-1089-5d41-bd33-1cdd559bf270",
+        "recordKind": "SyntheticGoldenCaseDefinition",
+        "sourceDocument": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+        "sourceSection": "#GD-001",
+        "sourceArtifactRef": "docs/CORE-M0-01-GOLDEN-WAVE-A.md#GD-001",
+        "sourceContentHash": null,
+        "identityKind": "StableSyntheticFixtureIdentity",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "meaning": "Records only the synthetic input values stated for this Golden case; not an actual project or MPP source."
+      }
+    ],
+    "hashProfileId": "CORE-CANONICAL"
+  }
+}

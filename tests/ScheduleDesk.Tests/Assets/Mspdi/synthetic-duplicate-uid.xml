@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Tasks>
+    <Task><UID>42</UID><ID>1</ID><Name>Task One</Name><OutlineLevel>1</OutlineLevel></Task>
+    <Task><UID>42</UID><ID>2</ID><Name>Task Two</Name><OutlineLevel>1</OutlineLevel></Task>
+  </Tasks>
+</Project>

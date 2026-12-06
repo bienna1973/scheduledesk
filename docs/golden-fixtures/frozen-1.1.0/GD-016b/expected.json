@@ -1,0 +1,845 @@
+{
+  "expectedSchemaVersion": "ScheduleCalculationExpectedEnvelope@1.1.0",
+  "caseId": "GD-016b",
+  "lifecycle": {
+    "readyForFreeze": true,
+    "frozen": true,
+    "state": "Frozen"
+  },
+  "formalContractVersions": {
+    "rules": "CORE-M0-01-A2-RULES@1.0.0",
+    "supportId": "BASELINE-CORE-A2",
+    "supportVersion": "1.0.0",
+    "request": "ScheduleCalculationRequest@1.1.0",
+    "result": "ScheduleCalculationResult@1.1.0",
+    "hashId": "CORE-CANONICAL",
+    "hashVersion": "1.1.0"
+  },
+  "hashes": {
+    "inputHash": "sha256:1c0058efca2662c9e172172fb02ccda9ed0a097a5959abd132f07400ddc1df34",
+    "coreOutputHash": "sha256:5d14646c70b7d3494cea2e2f9bae82edde7094330018cc411ce7836495885351"
+  },
+  "result": {
+    "resultSchemaVersion": "ScheduleCalculationResult@1.1.0",
+    "projectId": "d1000000-0000-4000-8000-000000000001",
+    "scheduleVersionId": "cb550a7a-d4cb-5dbf-a487-1aeeb343ff30",
+    "timeBasis": "BaselineNetwork",
+    "rulesVersion": "CORE-M0-01-A2-RULES@1.0.0",
+    "supportProfileId": "BASELINE-CORE-A2",
+    "supportProfileVersion": "1.0.0",
+    "calculationStatus": "Computed",
+    "dataDate": null,
+    "scopeResults": [
+      {
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "targetTaskId": "a2000000-0000-4000-8000-000000000002",
+        "targetEndpoint": "Finish",
+        "anchorBasis": "EarliestAchievableEndpoint",
+        "targetSource": "Analysis",
+        "targetInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "earliestAchievableInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "scopeMembershipTaskIds": [
+          "a2000000-0000-4000-8000-000000000001",
+          "a2000000-0000-4000-8000-000000000002"
+        ],
+        "outOfScopeTaskIds": [],
+        "scopeClosureRelationIds": [
+          "b3000000-0000-4000-8000-000000000001"
+        ],
+        "tasks": [
+          {
+            "taskId": "a2000000-0000-4000-8000-000000000001",
+            "activityRevisionId": "2ab6573c-9b01-5db9-95ef-e7504a11cfbb",
+            "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+            "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e",
+            "nodeKind": "CpmActivity",
+            "scopeMembership": "InScope",
+            "calendarId": "c3000000-0000-4000-8000-000000000002",
+            "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+            "originalDuration": {
+              "value": "1.0",
+              "unit": "WorkingDay",
+              "projectMinutesPerWorkingDay": 480,
+              "sourceFieldPath": "fixture/GD-016b/activities/A/duration",
+              "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+              "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e",
+              "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+            },
+            "durationSeconds": 28800,
+            "es": {
+              "utcEpochSeconds": 1799366400,
+              "localDateTime": "2027-01-08T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "ef": {
+              "utcEpochSeconds": 1799398800,
+              "localDateTime": "2027-01-08T17:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "ls": {
+              "utcEpochSeconds": 1799366400,
+              "localDateTime": "2027-01-08T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "lf": {
+              "utcEpochSeconds": 1799398800,
+              "localDateTime": "2027-01-08T17:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "startFloatSeconds": 0,
+            "finishFloatSeconds": 0,
+            "totalFloatSeconds": 0,
+            "freeFloatSeconds": 0,
+            "nullReasons": [],
+            "forwardEvidence": [
+              "0648a5b6-82ae-5e84-8235-e013eb51a5b0"
+            ],
+            "backwardEvidence": [
+              "c27423b3-e95c-55fc-846e-d952c3e6432c",
+              "157e73b1-2e90-57b5-bcf6-3dfaa66cec4d",
+              "ce9715ec-ef6e-5189-af2c-6e38f9af920f"
+            ],
+            "floatChecks": [
+              "68afa5b7-8343-5338-9c39-918fa7734747",
+              "b25fa80e-f246-5f07-b731-53f13ea23986",
+              "483cffb5-33a3-54c9-b039-b25ab0472c8d"
+            ]
+          },
+          {
+            "taskId": "a2000000-0000-4000-8000-000000000002",
+            "activityRevisionId": "f4cb87e6-1457-56c8-adf7-204c114aff42",
+            "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+            "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea",
+            "nodeKind": "CpmActivity",
+            "scopeMembership": "InScope",
+            "calendarId": "c3000000-0000-4000-8000-000000000003",
+            "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+            "originalDuration": {
+              "value": "0.5",
+              "unit": "WorkingDay",
+              "projectMinutesPerWorkingDay": 480,
+              "sourceFieldPath": "fixture/GD-016b/activities/B/duration",
+              "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+              "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea",
+              "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+            },
+            "durationSeconds": 14400,
+            "es": {
+              "utcEpochSeconds": 1799452800,
+              "localDateTime": "2027-01-09T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "ef": {
+              "utcEpochSeconds": 1799467200,
+              "localDateTime": "2027-01-09T12:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "ls": {
+              "utcEpochSeconds": 1799452800,
+              "localDateTime": "2027-01-09T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "lf": {
+              "utcEpochSeconds": 1799467200,
+              "localDateTime": "2027-01-09T12:00:00+08:00",
+              "originalOffset": "+08:00",
+              "calculationPrecision": "second"
+            },
+            "startFloatSeconds": 0,
+            "finishFloatSeconds": 0,
+            "totalFloatSeconds": 0,
+            "freeFloatSeconds": 0,
+            "nullReasons": [],
+            "forwardEvidence": [
+              "d65e01d8-53f4-536c-a144-b79491ef2bfc",
+              "1c476b29-29e7-5817-9fb9-efd374bae1b6"
+            ],
+            "backwardEvidence": [
+              "d47db655-429d-5cc9-80f3-5264b9745855",
+              "080a2a0b-19ad-5260-80d8-10b01baa3ba6"
+            ],
+            "floatChecks": [
+              "1f279d23-9699-52e1-9784-7819f2492148",
+              "ec7f4e84-753c-588d-a76c-e0071dbe323e",
+              "03a9588a-5bc9-5778-b358-74af69a96d3b"
+            ]
+          }
+        ],
+        "drivingPaths": [
+          {
+            "taskIds": [
+              "a2000000-0000-4000-8000-000000000001",
+              "a2000000-0000-4000-8000-000000000002"
+            ],
+            "relationIds": [
+              "b3000000-0000-4000-8000-000000000001"
+            ]
+          }
+        ],
+        "milestones": [],
+        "diagnostics": []
+      }
+    ],
+    "effectiveRelationships": [
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "revisionId": "caffe46e-cb88-5dac-afed-fd9d9da362fc",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000001",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "FS",
+        "lagSeconds": 7200,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      }
+    ],
+    "effectiveConstraints": [],
+    "calendarEvidence": [
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "contentHash": "sha256:abd82396ef10c9b6e20e581df17f5f8672affcc4f9975e7ac61948c0f2d81fcf",
+        "sourceRecordId": "6f6f120f-271a-53d8-80d2-37d4def545e0",
+        "sourceRevisionId": "98c97ba2-a6ef-5313-9836-3c07f7fc8f3c"
+      },
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "contentHash": "sha256:78c0863de33f03f56bb25637a9b549f9147010379a86b66ab33e0b418ac2e19f",
+        "sourceRecordId": "5fb0e613-9dda-5dec-ad93-3572072dda15",
+        "sourceRevisionId": "37b4fee2-5377-5724-a3e8-f200e3f65274"
+      },
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarRevisionId": "12ae9ab3-a8cb-5550-8e75-d776abcbdb41",
+        "contentHash": "sha256:40401b4911b6dd95946e4976c596590446f0fdbdc3a27685e807629a012fd1cc",
+        "sourceRecordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "sourceRevisionId": "e63cbca0-28a6-5a9c-b600-5aeb08be36c6"
+      }
+    ],
+    "evidenceRecords": [
+      {
+        "evidenceId": "0648a5b6-82ae-5e84-8235-e013eb51a5b0",
+        "scopeId": null,
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "ProjectStartLowerBound",
+        "field": "es",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "inputInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": null,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "dbc58bba-f13c-5b0d-b27e-c3427f9a19fe",
+        "sourceRevisionId": "05886f7c-ab5c-5954-b016-eeffaea607be"
+      },
+      {
+        "evidenceId": "c27423b3-e95c-55fc-846e-d952c3e6432c",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "FSLatestFinishUpperBound",
+        "field": "lf",
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarRevisionId": "12ae9ab3-a8cb-5550-8e75-d776abcbdb41",
+        "inputInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799445600,
+          "localDateTime": "2027-01-09T06:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": null,
+        "lagSeconds": 7200,
+        "relatedTaskIds": [
+          "a2000000-0000-4000-8000-000000000002"
+        ],
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      },
+      {
+        "evidenceId": "157e73b1-2e90-57b5-bcf6-3dfaa66cec4d",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "CalendarFinishAdjustment",
+        "field": "lf",
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "inputInstant": {
+          "utcEpochSeconds": 1799445600,
+          "localDateTime": "2027-01-09T06:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799445600,
+          "localDateTime": "2027-01-09T06:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": null,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      },
+      {
+        "evidenceId": "ce9715ec-ef6e-5189-af2c-6e38f9af920f",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "ActivityDurationRetreat",
+        "field": "ls",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "inputInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 28800,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+        "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e"
+      },
+      {
+        "evidenceId": "68afa5b7-8343-5338-9c39-918fa7734747",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "SignedCalendarDifference",
+        "field": "startFloatSeconds",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "inputInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799366400,
+          "localDateTime": "2027-01-08T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 0,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+        "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e"
+      },
+      {
+        "evidenceId": "b25fa80e-f246-5f07-b731-53f13ea23986",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "SignedCalendarDifference",
+        "field": "finishFloatSeconds",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarRevisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "inputInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 0,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+        "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e"
+      },
+      {
+        "evidenceId": "483cffb5-33a3-54c9-b039-b25ab0472c8d",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "kind": "DirectSuccessorFreeFloatBound",
+        "field": "freeFloatSeconds",
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarRevisionId": "12ae9ab3-a8cb-5550-8e75-d776abcbdb41",
+        "inputInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799445600,
+          "localDateTime": "2027-01-09T06:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 0,
+        "lagSeconds": 7200,
+        "relatedTaskIds": [
+          "a2000000-0000-4000-8000-000000000002"
+        ],
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      },
+      {
+        "evidenceId": "d65e01d8-53f4-536c-a144-b79491ef2bfc",
+        "scopeId": null,
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "FSStartLowerBound",
+        "field": "es",
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarRevisionId": "12ae9ab3-a8cb-5550-8e75-d776abcbdb41",
+        "inputInstant": {
+          "utcEpochSeconds": 1799398800,
+          "localDateTime": "2027-01-08T17:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799406000,
+          "localDateTime": "2027-01-08T19:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": null,
+        "lagSeconds": 7200,
+        "relatedTaskIds": [
+          "a2000000-0000-4000-8000-000000000001"
+        ],
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      },
+      {
+        "evidenceId": "1c476b29-29e7-5817-9fb9-efd374bae1b6",
+        "scopeId": null,
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "CalendarStartAdjustment",
+        "field": "es",
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "inputInstant": {
+          "utcEpochSeconds": 1799406000,
+          "localDateTime": "2027-01-08T19:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799406000,
+          "localDateTime": "2027-01-08T19:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": null,
+        "lagSeconds": null,
+        "relatedTaskIds": [
+          "a2000000-0000-4000-8000-000000000001"
+        ],
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      },
+      {
+        "evidenceId": "d47db655-429d-5cc9-80f3-5264b9745855",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "TargetDrivenLatestEndpoint",
+        "field": "lf",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "inputInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": null,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "fb84e63f-e212-542f-a529-9b93b46c1144",
+        "sourceRevisionId": "4f339cf2-11e9-5ce7-8d1a-02d998ae5133"
+      },
+      {
+        "evidenceId": "080a2a0b-19ad-5260-80d8-10b01baa3ba6",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "ActivityDurationRetreat",
+        "field": "ls",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "inputInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 14400,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+        "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea"
+      },
+      {
+        "evidenceId": "1f279d23-9699-52e1-9784-7819f2492148",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "SignedCalendarDifference",
+        "field": "startFloatSeconds",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "inputInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799452800,
+          "localDateTime": "2027-01-09T08:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 0,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+        "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea"
+      },
+      {
+        "evidenceId": "ec7f4e84-753c-588d-a76c-e0071dbe323e",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "SignedCalendarDifference",
+        "field": "finishFloatSeconds",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "inputInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 0,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+        "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea"
+      },
+      {
+        "evidenceId": "03a9588a-5bc9-5778-b358-74af69a96d3b",
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "TerminalEarliestFinishBound",
+        "field": "freeFloatSeconds",
+        "relationId": null,
+        "constraintId": null,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarRevisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "inputInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "boundInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "resolvedInstant": {
+          "utcEpochSeconds": 1799467200,
+          "localDateTime": "2027-01-09T12:00:00+08:00",
+          "originalOffset": "+08:00",
+          "calculationPrecision": "second"
+        },
+        "seconds": 0,
+        "lagSeconds": null,
+        "relatedTaskIds": [],
+        "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+        "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea"
+      }
+    ],
+    "excludedSemantics": [],
+    "unsupportedSemantics": [],
+    "diagnostics": []
+  },
+  "verificationEvidence": {
+    "mathReviewReport": "evidence/independent-math-review.md",
+    "mathReviewReportSha256": "f3740c5788b5ff7877813b2d6c33e36069969190f0bca96681e3269fcf49278b",
+    "independentReviewerProgram": "evidence/independent-network-review.py",
+    "scope": "Historical independent math review covers numeric candidates; rerun against formal 1.1.0 snapshot is recorded separately. Formal 1.1.0 Hash is pending ChatGPT independent review.",
+    "engineExecution": "NOT RUN; A1.1 does not support the expanded A2 semantics."
+  },
+  "authoringEvidence": {
+    "reviewedWorksheet": {
+      "candidateSchema": "WaveA2Worksheet-0.1-DRAFT-NOT-Result",
+      "caseId": "GD-016b",
+      "state": "CandidateExpected",
+      "independentReview": "PendingIndependentReview",
+      "readyForFreeze": false,
+      "frozen": false,
+      "inputFixturePath": "../r2-draft/GD-016b.json",
+      "inputFileSha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+      "scheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6",
+      "analysisTargets": [
+        {
+          "scopeId": "d5000000-0000-4000-8000-000000000001",
+          "targetTaskId": "a2000000-0000-4000-8000-000000000002",
+          "endpoint": "Finish",
+          "targetDate": null,
+          "targetSourceRef": null,
+          "anchorBasis": "EarliestAchievableEndpoint",
+          "targetSource": "Analysis"
+        }
+      ],
+      "tasks": [
+        {
+          "taskId": "a2000000-0000-4000-8000-000000000001",
+          "activityRevisionId": "57b50d72-88cb-5964-8f8a-3175f700153a",
+          "originalDuration": {
+            "value": "1.0",
+            "unit": "WorkingDay",
+            "projectMinutesPerWorkingDay": 480,
+            "sourceFieldPath": "fixture/GD-016b/activities/A/duration"
+          },
+          "durationSeconds": 28800,
+          "calendarId": "c3000000-0000-4000-8000-000000000002",
+          "scopeId": "d5000000-0000-4000-8000-000000000001",
+          "ES": "2027-01-08T08:00:00+08:00",
+          "EF": "2027-01-08T17:00:00+08:00",
+          "LS": "2027-01-08T08:00:00+08:00",
+          "LF": "2027-01-08T17:00:00+08:00",
+          "startFloatSeconds": 0,
+          "finishFloatSeconds": 0,
+          "totalFloatSeconds": 0,
+          "freeFloatSeconds": 0,
+          "nullReason": null
+        },
+        {
+          "taskId": "a2000000-0000-4000-8000-000000000002",
+          "activityRevisionId": "d06b2140-edcb-5e83-b27b-695fa87ef9db",
+          "originalDuration": {
+            "value": "0.5",
+            "unit": "WorkingDay",
+            "projectMinutesPerWorkingDay": 480,
+            "sourceFieldPath": "fixture/GD-016b/activities/B/duration"
+          },
+          "durationSeconds": 14400,
+          "calendarId": "c3000000-0000-4000-8000-000000000003",
+          "scopeId": "d5000000-0000-4000-8000-000000000001",
+          "ES": "2027-01-09T08:00:00+08:00",
+          "EF": "2027-01-09T12:00:00+08:00",
+          "LS": "2027-01-09T08:00:00+08:00",
+          "LF": "2027-01-09T12:00:00+08:00",
+          "startFloatSeconds": 0,
+          "finishFloatSeconds": 0,
+          "totalFloatSeconds": 0,
+          "freeFloatSeconds": 0,
+          "nullReason": null
+        }
+      ],
+      "relationEndpointWorksheet": [
+        {
+          "relationId": "b3000000-0000-4000-8000-000000000001",
+          "lagSeconds": 7200,
+          "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+          "predecessorFinish": "2027-01-08T17:00:00+08:00",
+          "rawSuccessorStartLowerBound": "2027-01-08T19:00:00+08:00",
+          "legalSuccessorStart": "2027-01-09T08:00:00+08:00",
+          "predecessorFinishUpperBound": "2027-01-09T06:00:00+08:00",
+          "latestLegalPredecessorFinish": "2027-01-08T17:00:00+08:00",
+          "calendarWaitNaturalSeconds": 46800
+        }
+      ],
+      "calculationStatus": null,
+      "diagnostics": null,
+      "inputHash": null,
+      "coreOutputHash": null,
+      "pendingFields": {
+        "calculationStatus": "No released SupportProfile covers this case; candidate math is not engine Computed",
+        "diagnostics": "Diagnostic codes/severity and affected scope policy not approved",
+        "inputHash/coreOutputHash": "No new profile/contract versions approved; do not borrow frozen A1 hashes",
+        "sourceEvidence": "Activity/relation source identity incomplete; C target source revision missing"
+      },
+      "rulesBasis": [
+        "SEM-001/003/004/005/006",
+        "DR-FIN-01/02",
+        "DR-FIN-04/07",
+        "DR-R1-07"
+      ],
+      "oracle": "Explicit interval hand worksheet; no Scheduling engine invoked; authoring calculation is not second independent review"
+    },
+    "sourceDraftAudit": {
+      "reportPath": "../../reviews/CORE-M0-01-WAVE-A2-CONTRACT-01-ChatGPT独立复审报告.md",
+      "reportSha256": "b86d823a1378ed61e6c8e628d6ab61f692b22123d0f68e92e81470a973c8b0ef",
+      "scope": "Findings in preceding draft; NOT approval of 01A fixes"
+    },
+    "previousResultInstantTag": {
+      "previousResultInstantTag": "reviewed-worksheet-integer-second",
+      "movedInstantCount": 52,
+      "meaning": "Human worksheet origin only; never runtime Result precision",
+      "originalInputPrecision": "Preserved unchanged in Request; not impersonated by calculated precision"
+    }
+  }
+}

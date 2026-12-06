@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Tasks>
+    <Task><UID>1</UID><ID>1</ID><Name>Start</Name><OutlineLevel>1</OutlineLevel></Task>
+    <Task><UID>2</UID><ID>2</ID><Name>Dependent</Name><OutlineLevel>1</OutlineLevel>
+      <PredecessorLink><PredecessorUID>1</PredecessorUID><Type>999</Type><LinkLag>4800</LinkLag></PredecessorLink>
+    </Task>
+  </Tasks>
+</Project>

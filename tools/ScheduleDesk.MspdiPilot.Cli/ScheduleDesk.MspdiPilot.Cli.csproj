@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ScheduleDesk.Application/ScheduleDesk.Application.csproj" />
+    <ProjectReference Include="../../src/ScheduleDesk.Persistence/ScheduleDesk.Persistence.csproj" />
+    <None Include="../../docs/contracts/a2-1.1.0/CORE-CANONICAL-1.1.0-REGISTRY.json"
+          Link="contracts/CORE-CANONICAL-1.1.0-REGISTRY.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

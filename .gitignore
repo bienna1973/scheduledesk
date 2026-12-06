@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+.vs/
+artifacts/publish/
+artifacts/verification/ui02/baseline/*.png
+artifacts/verification/ui02/regression/*.png
+

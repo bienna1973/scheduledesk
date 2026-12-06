@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+<SolidColorBrush x:Key="Nav" Color="#091421"/><SolidColorBrush x:Key="NavSteel" Color="#10283C"/>
+<SolidColorBrush x:Key="Accent" Color="#12999C"/><SolidColorBrush x:Key="Ink" Color="#122333"/>
+<!-- UX-1.3-FROZEN shared industrial visual language; approved for continued UI implementation. -->
+<SolidColorBrush x:Key="Ux13Navy" Color="#0B1927"/><SolidColorBrush x:Key="Ux13Steel" Color="#17384A"/>
+<SolidColorBrush x:Key="Ux13Ink" Color="#102736"/><SolidColorBrush x:Key="Ux13Canvas" Color="#EEF2F4"/>
+<SolidColorBrush x:Key="Ux13Paper" Color="#FFFFFF"/><SolidColorBrush x:Key="Ux13Mist" Color="#E3EBEF"/>
+<SolidColorBrush x:Key="Ux13Teal" Color="#0B8D98"/><SolidColorBrush x:Key="Ux13Blue" Color="#38627C"/>
+<SolidColorBrush x:Key="Ux13Amber" Color="#DA914C"/><SolidColorBrush x:Key="Ux13Red" Color="#C95150"/>
+<SolidColorBrush x:Key="Ux13Line" Color="#DCE4E9"/>
+<SolidColorBrush x:Key="Ux13DetailSurface" Color="#F1F5F7"/><SolidColorBrush x:Key="Ux13DetailText" Color="#102736"/><SolidColorBrush x:Key="Ux13DetailMuted" Color="#536B7A"/>
+<SolidColorBrush x:Key="Ux13TabRail" Color="#DCE4E9"/><SolidColorBrush x:Key="Ux13TabHover" Color="#CBD9E0"/><SolidColorBrush x:Key="Ux13DangerSurface" Color="#FFF2F1"/><SolidColorBrush x:Key="Ux13DangerText" Color="#9B3434"/>
+<SolidColorBrush x:Key="Ux13ActionSurface" Color="#27505B"/><SolidColorBrush x:Key="Ux13ActionHoverSurface" Color="#346F7B"/><SolidColorBrush x:Key="Ux13ActionPressedSurface" Color="#1F4650"/>
+<SolidColorBrush x:Key="Ux13ActionDisabledSurface" Color="#D5E0E3"/><SolidColorBrush x:Key="Ux13ActionDisabledText" Color="#344D59"/>
+<SolidColorBrush x:Key="ChartPlan" Color="#22658B"/>
+<Thickness x:Key="DashboardSpacing">17,10,17,18</Thickness>
+<Thickness x:Key="DashboardPanelSpacing">11,8</Thickness>
+<sys:Double x:Key="DashboardHeroMinHeight">184</sys:Double>
+<sys:Double x:Key="DashboardHeroMaxHeight">244</sys:Double>
+<sys:Double x:Key="DashboardChartsMinHeight">390</sys:Double>
+<sys:Double x:Key="DashboardChartsMaxHeight">470</sys:Double>
+<SolidColorBrush x:Key="IndustrialHero" Color="#102A3C"/>
+<SolidColorBrush x:Key="RiskHighSurface" Color="#FFF2F1"/>
+<SolidColorBrush x:Key="Scenario" Color="#6558BD"/><SolidColorBrush x:Key="RiskHigh" Color="#D74F55"/>
+<SolidColorBrush x:Key="RiskAttention" Color="#D78D47"/><SolidColorBrush x:Key="RiskNormal" Color="#128775"/>
+<SolidColorBrush x:Key="RiskUnknown" Color="#728091"/><SolidColorBrush x:Key="Paper" Color="#EEF2F4"/>
+<SolidColorBrush x:Key="Line" Color="#DCE4E9"/><SolidColorBrush x:Key="Muted" Color="#61788B"/>
+<SolidColorBrush x:Key="WbsDepth0" Color="#DDE6EA"/><SolidColorBrush x:Key="WbsDepth1" Color="#E8EEF1"/><SolidColorBrush x:Key="WbsDepth2" Color="#F2F5F6"/>
+<SolidColorBrush x:Key="GanttSurface" Color="#FFFFFF"/><SolidColorBrush x:Key="GanttAxisMonth" Color="#F1F5F6"/><SolidColorBrush x:Key="GanttAxisWeek" Color="#F8FAFB"/>
+<SolidColorBrush x:Key="GanttGridLine" Color="#EDF1F3"/><SolidColorBrush x:Key="GanttMonthLine" Color="#DAE2E6"/><SolidColorBrush x:Key="GanttSelected" Color="#E0F1F1"/>
+<SolidColorBrush x:Key="GanttSummary" Color="#526C7D"/><SolidColorBrush x:Key="GanttProgressSurface" Color="#DCE8EE"/><SolidColorBrush x:Key="GanttProgress" Color="#39748A"/>
+<SolidColorBrush x:Key="GanttCompleteSurface" Color="#E1EFEA"/><SolidColorBrush x:Key="GanttComplete" Color="#358271"/><SolidColorBrush x:Key="GanttRiskSurface" Color="#F8E5E2"/><SolidColorBrush x:Key="GanttRisk" Color="#C4625E"/>
+<SolidColorBrush x:Key="GanttNotStartedSurface" Color="#E8ECEF"/><SolidColorBrush x:Key="GanttNotStarted" Color="#8B98A2"/>
+<SolidColorBrush x:Key="GanttRelation" Color="#8A9EA8"/><SolidColorBrush x:Key="GanttRelationSelected" Color="#517D8F"/>
+<Thickness x:Key="ScheduleWorkspaceSpacing">22,18,22,18</Thickness><sys:Double x:Key="GanttDefaultPixelsPerDay">5</sys:Double><sys:Double x:Key="GanttTaskRowHeight">46</sys:Double><sys:Double x:Key="GanttAxisBandHeight">18</sys:Double>
+<FontFamily x:Key="UIFont">Segoe UI, Microsoft YaHei UI</FontFamily>
+<sys:Double x:Key="TitleSize">26</sys:Double><sys:Double x:Key="BodySize">13</sys:Double><sys:Double x:Key="CaptionSize">11</sys:Double><sys:Double x:Key="MetricSize">28</sys:Double>
+<GridLength x:Key="NavigationWidth">206</GridLength><sys:Double x:Key="GridUnit">4</sys:Double>
+<Thickness x:Key="PageSpacing">27,21,27,25</Thickness><Thickness x:Key="ComponentSpacing">17,15</Thickness>
+<Thickness x:Key="SpaceSmall">8</Thickness><Thickness x:Key="SpaceMedium">16</Thickness>
+<CornerRadius x:Key="PanelRadius">4</CornerRadius>
+</ResourceDictionary>

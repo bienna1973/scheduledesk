@@ -1,0 +1,530 @@
+{
+  "fixtureSchemaVersion": "ScheduleCalculationFixture@1.1.0",
+  "caseId": "GD-026-2",
+  "sourceHistory": {
+    "path": "history/r2-fixture.json",
+    "sha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+    "scheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d"
+  },
+  "sourceMappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+  "request": {
+    "requestSchemaVersion": "ScheduleCalculationRequest@1.1.0",
+    "projectId": "d1000000-0000-4000-8000-000000000001",
+    "scheduleVersionId": "9e588aaf-7a03-59c8-a2e9-a1e4a11548e1",
+    "sourceVersionKind": "SyntheticV0",
+    "sourceContentHash": null,
+    "purpose": "Baseline",
+    "rulesVersion": "CORE-M0-01-A2-RULES@1.0.0",
+    "supportProfileId": "BASELINE-CORE-A2",
+    "supportProfileVersion": "1.0.0",
+    "hashProfileVersion": "1.1.0",
+    "projectTimeZoneId": "Asia/Shanghai",
+    "timeZoneRulesVersion": null,
+    "instantQuantum": "Int64Seconds",
+    "durationQuantum": "Int64Seconds",
+    "lagQuantum": "Int64Seconds",
+    "projectEarliestStart": {
+      "localDateTime": "2027-01-04T08:00:00+08:00",
+      "utcEpochSeconds": 1799020800,
+      "sourcePrecision": "minute-as-written-in-existing-case-spec",
+      "originalOffset": "+08:00",
+      "sourceRecordId": "95e37f42-598e-574c-acb3-3019938d96f4",
+      "sourceRevisionId": "e1e859d8-7978-5c2c-abf8-e8211bbd75d8"
+    },
+    "calendarCoverageStart": "2027-01-03T00:00:00+08:00",
+    "calendarCoverageEndExclusive": "2027-01-15T00:00:00+08:00",
+    "dataDate": null,
+    "calendars": [
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarKey": "C24",
+        "revisionId": "0906e2e2-0b82-5ad7-aa82-0a8008211f5f",
+        "revisionIdentityKind": "SyntheticStableFixtureIdentity",
+        "timeZoneId": "Asia/Shanghai",
+        "ruleDefinitionFromExistingCaseSpec": {
+          "kind": "continuous",
+          "weeklyPattern": "all days, 00:00-24:00"
+        },
+        "coverageStart": "2027-01-03T00:00:00+08:00",
+        "coverageEndExclusive": "2027-01-15T00:00:00+08:00",
+        "resolvedWorkIntervals": [
+          {
+            "startLocalInclusive": "2027-01-03T00:00:00+08:00",
+            "endLocalExclusive": "2027-01-15T00:00:00+08:00",
+            "startUtcEpochSeconds": 1798905600,
+            "endUtcEpochSeconds": 1799942400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          }
+        ],
+        "contentHash": "sha256:40401b4911b6dd95946e4976c596590446f0fdbdc3a27685e807629a012fd1cc",
+        "sourceArtifactRef": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "resolutionStatus": "RESOLVED_FOR_FINITE_SYNTHETIC_FIXED_OFFSET_RANGE_ONLY",
+        "calendarRuleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "coverageStartUtcEpochSeconds": 1798905600,
+        "coverageEndExclusiveUtcEpochSeconds": 1799942400,
+        "utcOffsetProcessingBasis": "Explicit +08:00 from case specification; local-to-UTC conversion uses fixed offset arithmetic (subtract 28,800 seconds); intervals are half-open [start,end); no TZDB/system-zone conversion.",
+        "sourceRecordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "syntheticSourceRecord": {
+          "recordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+          "recordKind": "SyntheticCalendarDefinition",
+          "recordRevisionId": "e63cbca0-28a6-5a9c-b600-5aeb08be36c6",
+          "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+          "sourceReference": {
+            "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+            "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+          },
+          "recordScope": "Fixture-only derivation; not an external/project evidence record",
+          "notExternalEvidence": true
+        },
+        "contentHashProfile": "SYNTHETIC-RESOLVED-CALENDAR-CONTENT-v1 (fixture-local; not the approved CORE CanonicalHashProfile)",
+        "contentHashCanonicalization": "UTF-8 without BOM; JSON object keys sorted lexicographically; compact separators comma/colon; UTF-8 strings; intervals kept in ascending startUtcEpochSeconds order; SHA-256 over selected content fields listed in CORE-M0-01-BASELINE-CONTRACT-R2-DRAFT.md."
+      }
+    ],
+    "activities": [
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "activityRevisionId": "d06b9889-8dee-50e0-9bd1-1d1a0078a2fe",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "0.5",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-026-2/activities/A/duration",
+          "sourceRecordId": "d15dd553-f212-529a-93ad-48e9ab1ebdbe",
+          "sourceRevisionId": "64fa22ae-fa43-5fbc-9ab9-22254365aed7",
+          "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+        },
+        "calculationDurationSeconds": 14400,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "d15dd553-f212-529a-93ad-48e9ab1ebdbe",
+        "sourceRevisionId": "64fa22ae-fa43-5fbc-9ab9-22254365aed7"
+      },
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "activityRevisionId": "d66a9b00-8b96-5aee-a05e-8c1f16686acb",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "1.0",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-026-2/activities/B/duration",
+          "sourceRecordId": "442aacdd-6cd9-5cc1-86f6-365aecbad9f4",
+          "sourceRevisionId": "270d777f-3912-56e6-b82b-82daa8996f44",
+          "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+        },
+        "calculationDurationSeconds": 28800,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "442aacdd-6cd9-5cc1-86f6-365aecbad9f4",
+        "sourceRevisionId": "270d777f-3912-56e6-b82b-82daa8996f44"
+      },
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000003",
+        "activityRevisionId": "8fe94c88-b2ea-554a-b912-7e33566fa14c",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "1.0",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-026-2/activities/C/duration",
+          "sourceRecordId": "c003104e-bb38-5ae9-a473-0f690832ddb3",
+          "sourceRevisionId": "81c9f371-e1d7-5a02-a7f3-678046bfed91",
+          "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+        },
+        "calculationDurationSeconds": 28800,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "c003104e-bb38-5ae9-a473-0f690832ddb3",
+        "sourceRevisionId": "81c9f371-e1d7-5a02-a7f3-678046bfed91"
+      },
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000004",
+        "activityRevisionId": "168609cf-4904-57d2-88f0-e89b4f194e7e",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "0.5",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-026-2/activities/D/duration",
+          "sourceRecordId": "c43fc6fa-b106-5545-aec8-51a412a2a98e",
+          "sourceRevisionId": "7291c6be-40d3-5267-a87c-027e22bb1175",
+          "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+        },
+        "calculationDurationSeconds": 14400,
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "sourceRecordId": "c43fc6fa-b106-5545-aec8-51a412a2a98e",
+        "sourceRevisionId": "7291c6be-40d3-5267-a87c-027e22bb1175"
+      }
+    ],
+    "relationships": [
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "revisionId": "5195bac6-bb6c-508f-afc0-b012ec534349",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000001",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "FS",
+        "lagSeconds": 0,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "scope": "CpmLogic",
+        "sourceArtifactRef": "e5427a59-523b-5478-b869-de50c43bb9e8",
+        "originalLag": {
+          "value": "0",
+          "unit": "Minute",
+          "conversionBasis": {
+            "secondsPerUnitNumerator": 60,
+            "secondsPerUnitDenominator": 1,
+            "calculation": "exact decimal value × 60; require integral Int64 seconds; checked range; no rounding"
+          },
+          "sourceFieldPath": "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000001/lag",
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "sourceRecordId": "e5427a59-523b-5478-b869-de50c43bb9e8",
+          "sourceRevisionId": "7e85855e-b8ed-58e2-bff9-3f344af1c661"
+        },
+        "sourceRecordId": "e5427a59-523b-5478-b869-de50c43bb9e8",
+        "sourceRevisionId": "7e85855e-b8ed-58e2-bff9-3f344af1c661"
+      },
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000002",
+        "revisionId": "3d7963ad-cbb9-5176-9672-6f59c1766f0c",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000001",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000003",
+        "kind": "FS",
+        "lagSeconds": 0,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "scope": "CpmLogic",
+        "sourceArtifactRef": "f5a0659a-30d2-5af5-924c-2d118432849c",
+        "originalLag": {
+          "value": "0",
+          "unit": "Minute",
+          "conversionBasis": {
+            "secondsPerUnitNumerator": 60,
+            "secondsPerUnitDenominator": 1,
+            "calculation": "exact decimal value × 60; require integral Int64 seconds; checked range; no rounding"
+          },
+          "sourceFieldPath": "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000002/lag",
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "sourceRecordId": "f5a0659a-30d2-5af5-924c-2d118432849c",
+          "sourceRevisionId": "81e9c07e-a675-585c-a901-2fb73804611b"
+        },
+        "sourceRecordId": "f5a0659a-30d2-5af5-924c-2d118432849c",
+        "sourceRevisionId": "81e9c07e-a675-585c-a901-2fb73804611b"
+      },
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000003",
+        "revisionId": "7ca7fccd-f7d7-578e-94ee-4e2e78f27bd8",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000002",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000004",
+        "kind": "FS",
+        "lagSeconds": 0,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "scope": "CpmLogic",
+        "sourceArtifactRef": "7c177eda-a76a-548b-a8aa-36c9bc4a4592",
+        "originalLag": {
+          "value": "0",
+          "unit": "Minute",
+          "conversionBasis": {
+            "secondsPerUnitNumerator": 60,
+            "secondsPerUnitDenominator": 1,
+            "calculation": "exact decimal value × 60; require integral Int64 seconds; checked range; no rounding"
+          },
+          "sourceFieldPath": "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000003/lag",
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "sourceRecordId": "7c177eda-a76a-548b-a8aa-36c9bc4a4592",
+          "sourceRevisionId": "7a89d280-74b9-537a-bb4a-bc06f1a7a9ae"
+        },
+        "sourceRecordId": "7c177eda-a76a-548b-a8aa-36c9bc4a4592",
+        "sourceRevisionId": "7a89d280-74b9-537a-bb4a-bc06f1a7a9ae"
+      },
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000004",
+        "revisionId": "362b83ae-6073-5c0b-84c3-80294b212caa",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000003",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000004",
+        "kind": "FS",
+        "lagSeconds": 0,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "scope": "CpmLogic",
+        "sourceArtifactRef": "24e91b08-71bb-52c7-9fe4-279d13ed600e",
+        "originalLag": {
+          "value": "0",
+          "unit": "Minute",
+          "conversionBasis": {
+            "secondsPerUnitNumerator": 60,
+            "secondsPerUnitDenominator": 1,
+            "calculation": "exact decimal value × 60; require integral Int64 seconds; checked range; no rounding"
+          },
+          "sourceFieldPath": "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000004/lag",
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "sourceRecordId": "24e91b08-71bb-52c7-9fe4-279d13ed600e",
+          "sourceRevisionId": "c068bb39-db49-54f4-8ad4-48efbfb5fe63"
+        },
+        "sourceRecordId": "24e91b08-71bb-52c7-9fe4-279d13ed600e",
+        "sourceRevisionId": "c068bb39-db49-54f4-8ad4-48efbfb5fe63"
+      }
+    ],
+    "constraints": [],
+    "analysisTargets": [
+      {
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "targetTaskId": "a2000000-0000-4000-8000-000000000004",
+        "endpoint": "Finish",
+        "targetDate": null,
+        "targetSourceRef": {
+          "recordId": "ee3886b9-3ad5-59ad-8ef1-c770558a70ad",
+          "revisionId": "4addec2e-5d30-5212-aa97-490d0c479201",
+          "sourceFieldPath": "request.analysisTargets[scopeId=d5000000-0000-4000-8000-000000000001]"
+        },
+        "anchorBasis": "EarliestAchievableEndpoint",
+        "targetSource": "Analysis"
+      },
+      {
+        "scopeId": "d5000000-0000-4000-8000-000000000002",
+        "targetTaskId": "a2000000-0000-4000-8000-000000000003",
+        "endpoint": "Finish",
+        "targetDate": {
+          "localDateTime": "2027-01-04T18:00:00+08:00",
+          "utcEpochSeconds": 1799056800,
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "originalOffset": "+08:00",
+          "sourceRecordId": "ae7e043c-561d-5a98-bd8e-14efac16e580",
+          "sourceRevisionId": "db475576-2a97-58f9-bc32-663e5d7e79d8"
+        },
+        "targetSourceRef": {
+          "recordId": "ae7e043c-561d-5a98-bd8e-14efac16e580",
+          "revisionId": "db475576-2a97-58f9-bc32-663e5d7e79d8",
+          "sourceFieldPath": "request.analysisTargets[scopeId=d5000000-0000-4000-8000-000000000002]"
+        },
+        "anchorBasis": "ExplicitTargetDate",
+        "targetSource": "Internal"
+      }
+    ],
+    "actuals": [],
+    "remainingWorkRecords": [],
+    "excludedInputs": [],
+    "scheduleVersionIdentityKind": "SyntheticStableFixtureIdentity",
+    "timeBasis": "BaselineNetwork",
+    "timeZoneResolution": {
+      "requestedZoneId": "Asia/Shanghai",
+      "timeZoneRulesVersion": null,
+      "resolutionBasis": "All case instants and resolved intervals use the explicit +08:00 offset in the existing synthetic case definition; UTC epoch seconds are computed by fixed-offset arithmetic; no runtime TZDB lookup is used.",
+      "zoneRuleBlocker": "Asia/Shanghai IANA/TZDB rules version is not pinned; this fixed-offset fixture does not claim general timezone-rule reproducibility."
+    },
+    "constraintAuthority": "Request.constraints is the sole authoritative constraint collection; each item carries appliesToTaskId. Activities do not embed duplicate constraint arrays.",
+    "hashProfileId": "CORE-CANONICAL",
+    "syntheticSourceRecords": [
+      {
+        "recordId": "d15dd553-f212-529a-93ad-48e9ab1ebdbe",
+        "recordRevisionId": "64fa22ae-fa43-5fbc-9ab9-22254365aed7",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "a2000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": "070edd90-7151-596a-b764-fc4d8a92dabe",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/activities/A/duration"
+          ]
+        }
+      },
+      {
+        "recordId": "442aacdd-6cd9-5cc1-86f6-365aecbad9f4",
+        "recordRevisionId": "270d777f-3912-56e6-b82b-82daa8996f44",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "a2000000-0000-4000-8000-000000000002",
+          "sourceEntityRevisionId": "84171f7f-b674-5d38-b76c-45ee24fd9d18",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/activities/B/duration"
+          ]
+        }
+      },
+      {
+        "recordId": "c003104e-bb38-5ae9-a473-0f690832ddb3",
+        "recordRevisionId": "81c9f371-e1d7-5a02-a7f3-678046bfed91",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "a2000000-0000-4000-8000-000000000003",
+          "sourceEntityRevisionId": "adc6fac3-f2a8-58ee-801f-3dd54f7b89c3",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/activities/C/duration"
+          ]
+        }
+      },
+      {
+        "recordId": "c43fc6fa-b106-5545-aec8-51a412a2a98e",
+        "recordRevisionId": "7291c6be-40d3-5267-a87c-027e22bb1175",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "a2000000-0000-4000-8000-000000000004",
+          "sourceEntityRevisionId": "6c53dedc-5f23-51cf-8c44-5e6a0c7cfd02",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/activities/D/duration"
+          ]
+        }
+      },
+      {
+        "recordId": "e5427a59-523b-5478-b869-de50c43bb9e8",
+        "recordRevisionId": "7e85855e-b8ed-58e2-bff9-3f344af1c661",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "b3000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": "1503bf64-b5ba-5c39-a744-f36b2c7985b3",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000001/lag"
+          ]
+        }
+      },
+      {
+        "recordId": "f5a0659a-30d2-5af5-924c-2d118432849c",
+        "recordRevisionId": "81e9c07e-a675-585c-a901-2fb73804611b",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "b3000000-0000-4000-8000-000000000002",
+          "sourceEntityRevisionId": "be8aab49-1268-5a8e-82b4-d5f2e4317b8e",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000002/lag"
+          ]
+        }
+      },
+      {
+        "recordId": "7c177eda-a76a-548b-a8aa-36c9bc4a4592",
+        "recordRevisionId": "7a89d280-74b9-537a-bb4a-bc06f1a7a9ae",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "b3000000-0000-4000-8000-000000000003",
+          "sourceEntityRevisionId": "3c88cdf7-5a36-5236-a245-f1ad3a36b910",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000003/lag"
+          ]
+        }
+      },
+      {
+        "recordId": "24e91b08-71bb-52c7-9fe4-279d13ed600e",
+        "recordRevisionId": "c068bb39-db49-54f4-8ad4-48efbfb5fe63",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "b3000000-0000-4000-8000-000000000004",
+          "sourceEntityRevisionId": "63599f78-f349-5584-a904-47c9979e1508",
+          "sourceFieldPaths": [
+            "fixture/GD-026-2/relationships/b3000000-0000-4000-8000-000000000004/lag"
+          ]
+        }
+      },
+      {
+        "recordId": "ee3886b9-3ad5-59ad-8ef1-c770558a70ad",
+        "recordRevisionId": "4addec2e-5d30-5212-aa97-490d0c479201",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "d5000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": null,
+          "sourceFieldPaths": [
+            "request.analysisTargets[scopeId=d5000000-0000-4000-8000-000000000001]"
+          ]
+        }
+      },
+      {
+        "recordId": "ae7e043c-561d-5a98-bd8e-14efac16e580",
+        "recordRevisionId": "db475576-2a97-58f9-bc32-663e5d7e79d8",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "d5000000-0000-4000-8000-000000000002",
+          "sourceEntityRevisionId": null,
+          "sourceFieldPaths": [
+            "request.analysisTargets[scopeId=d5000000-0000-4000-8000-000000000002]"
+          ]
+        }
+      },
+      {
+        "recordId": "95e37f42-598e-574c-acb3-3019938d96f4",
+        "recordRevisionId": "e1e859d8-7978-5c2c-abf8-e8211bbd75d8",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-026-2",
+          "sourceFixtureSha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+          "sourceScheduleVersionId": "ac90c36f-c2b8-52be-bf81-66e45d5e833d",
+          "sourceEntityId": "d1000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": null,
+          "sourceFieldPaths": [
+            "request.projectEarliestStart"
+          ]
+        }
+      },
+      {
+        "recordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "recordKind": "SyntheticCalendarDefinition",
+        "recordRevisionId": "e63cbca0-28a6-5a9c-b600-5aeb08be36c6",
+        "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "sourceReference": {
+          "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+          "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+        },
+        "recordScope": "Fixture-only derivation; not an external/project evidence record",
+        "notExternalEvidence": true
+      }
+    ]
+  },
+  "lifecycle": {
+    "readyForFreeze": true,
+    "frozen": false
+  }
+}

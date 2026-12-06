@@ -1,0 +1,210 @@
+{
+  "rulesVersion": "P2B-ACTUALS-1.0.0",
+  "timeZoneId": "Asia/Shanghai",
+  "utcOffsetMinutes": 480,
+  "exclusiveCutoffUtc": "2026-01-05T00:00:00+08:00",
+  "dataDateUtc": "2026-01-05T00:00:00+08:00",
+  "projectEarliestStartUtc": "2026-01-05T08:00:00+08:00",
+  "retainedLogic": true,
+  "calendars": [
+    {
+      "CalendarId": "SHIFT",
+      "Is7Day": false,
+      "IsContinuous24h": false,
+      "ResolvedWorkIntervals": [
+        {
+          "StartUtcEpochSeconds": 1767312000,
+          "EndUtcEpochSeconds": 1767326400
+        },
+        {
+          "StartUtcEpochSeconds": 1767330000,
+          "EndUtcEpochSeconds": 1767344400
+        },
+        {
+          "StartUtcEpochSeconds": 1767571200,
+          "EndUtcEpochSeconds": 1767585600
+        },
+        {
+          "StartUtcEpochSeconds": 1767589200,
+          "EndUtcEpochSeconds": 1767603600
+        },
+        {
+          "StartUtcEpochSeconds": 1767657600,
+          "EndUtcEpochSeconds": 1767672000
+        },
+        {
+          "StartUtcEpochSeconds": 1767675600,
+          "EndUtcEpochSeconds": 1767690000
+        },
+        {
+          "StartUtcEpochSeconds": 1767744000,
+          "EndUtcEpochSeconds": 1767758400
+        },
+        {
+          "StartUtcEpochSeconds": 1767762000,
+          "EndUtcEpochSeconds": 1767776400
+        },
+        {
+          "StartUtcEpochSeconds": 1767830400,
+          "EndUtcEpochSeconds": 1767844800
+        },
+        {
+          "StartUtcEpochSeconds": 1767848400,
+          "EndUtcEpochSeconds": 1767862800
+        },
+        {
+          "StartUtcEpochSeconds": 1767916800,
+          "EndUtcEpochSeconds": 1767931200
+        },
+        {
+          "StartUtcEpochSeconds": 1767934800,
+          "EndUtcEpochSeconds": 1767949200
+        }
+      ]
+    },
+    {
+      "CalendarId": "CONT",
+      "Is7Day": true,
+      "IsContinuous24h": true
+    }
+  ],
+  "tasks": [
+    {
+      "TaskId": "A",
+      "Name": "A",
+      "BaselineDurationSeconds": 14400,
+      "IsMilestone": false,
+      "CalendarIs7Day": false,
+      "CalendarId": "SHIFT",
+      "CalendarIsContinuous24h": false
+    },
+    {
+      "TaskId": "A2",
+      "Name": "A2",
+      "BaselineDurationSeconds": 14400,
+      "IsMilestone": false,
+      "CalendarIs7Day": false,
+      "CalendarId": "SHIFT",
+      "CalendarIsContinuous24h": false
+    },
+    {
+      "TaskId": "B",
+      "Name": "B",
+      "BaselineDurationSeconds": 28800,
+      "IsMilestone": false,
+      "CalendarIs7Day": false,
+      "CalendarId": "SHIFT",
+      "CalendarIsContinuous24h": false
+    },
+    {
+      "TaskId": "X",
+      "Name": "X",
+      "BaselineDurationSeconds": 25200,
+      "IsMilestone": false,
+      "CalendarIs7Day": false,
+      "CalendarId": "SHIFT",
+      "CalendarIsContinuous24h": false
+    },
+    {
+      "TaskId": "C",
+      "Name": "C",
+      "BaselineDurationSeconds": 3600,
+      "IsMilestone": false,
+      "CalendarIs7Day": true,
+      "CalendarId": "CONT",
+      "CalendarIsContinuous24h": true
+    },
+    {
+      "TaskId": "C2",
+      "Name": "C2",
+      "BaselineDurationSeconds": 115200,
+      "IsMilestone": false,
+      "CalendarIs7Day": true,
+      "CalendarId": "CONT",
+      "CalendarIsContinuous24h": true
+    },
+    {
+      "TaskId": "D",
+      "Name": "D",
+      "BaselineDurationSeconds": 86400,
+      "IsMilestone": false,
+      "CalendarIs7Day": true,
+      "CalendarId": "CONT",
+      "CalendarIsContinuous24h": true
+    },
+    {
+      "TaskId": "M1",
+      "Name": "M1",
+      "BaselineDurationSeconds": 0,
+      "IsMilestone": true,
+      "CalendarIs7Day": false,
+      "CalendarId": "SHIFT",
+      "CalendarIsContinuous24h": false,
+      "ContractDate": "2026-01-02T16:00:00+08:00",
+      "ApprovedPlanDate": "2026-01-06T12:00:00+08:00"
+    },
+    {
+      "TaskId": "M2",
+      "Name": "M2",
+      "BaselineDurationSeconds": 0,
+      "IsMilestone": true,
+      "CalendarIs7Day": true,
+      "CalendarId": "CONT",
+      "CalendarIsContinuous24h": true,
+      "ContractDate": "2026-01-06T09:00:00+08:00",
+      "InternalTargetDate": "2026-01-07T12:00:00+08:00"
+    }
+  ],
+  "links": [
+    {
+      "PredecessorTaskId": "A",
+      "SuccessorTaskId": "A2",
+      "LagSeconds": 0,
+      "RelationType": "FS",
+      "LagCalendarId": "SHIFT"
+    },
+    {
+      "PredecessorTaskId": "A2",
+      "SuccessorTaskId": "M1",
+      "LagSeconds": 7200,
+      "RelationType": "FS",
+      "LagCalendarId": "SHIFT"
+    },
+    {
+      "PredecessorTaskId": "B",
+      "SuccessorTaskId": "M1",
+      "LagSeconds": 7200,
+      "RelationType": "FS",
+      "LagCalendarId": "SHIFT"
+    },
+    {
+      "PredecessorTaskId": "X",
+      "SuccessorTaskId": "M1",
+      "LagSeconds": 7200,
+      "RelationType": "FS",
+      "LagCalendarId": "SHIFT"
+    },
+    {
+      "PredecessorTaskId": "C",
+      "SuccessorTaskId": "C2",
+      "LagSeconds": 0,
+      "RelationType": "FS",
+      "LagCalendarId": "CONT"
+    },
+    {
+      "PredecessorTaskId": "C2",
+      "SuccessorTaskId": "M2",
+      "LagSeconds": 57600,
+      "RelationType": "FS",
+      "LagCalendarId": "CONT"
+    },
+    {
+      "PredecessorTaskId": "D",
+      "SuccessorTaskId": "M2",
+      "LagSeconds": 86400,
+      "RelationType": "FS",
+      "LagCalendarId": "CONT"
+    }
+  ],
+  "confirmedFacts": []
+}

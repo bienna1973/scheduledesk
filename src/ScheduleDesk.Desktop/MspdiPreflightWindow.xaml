@@ -1,0 +1,121 @@
+<Window x:Class="ScheduleDesk.Desktop.MspdiPreflightWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ScheduleDesk.Desktop.Mspdi"
+        Title="MSPDI导入预检 · 只读 · Synthetic/Test" Width="1500" Height="900" MinWidth="1050" MinHeight="650"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource Paper}" FontFamily="{DynamicResource UIFont}">
+  <Window.Resources><local:MspdiOutlineIndentConverter x:Key="OutlineIndent"/></Window.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="{DynamicResource Ux13Navy}" Padding="20,15" CornerRadius="3">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <TextBlock Text="READ ONLY · SYNTHETIC / EXTERNAL SOURCE" Foreground="#8FD4D0" FontSize="11" FontWeight="Bold" HorizontalAlignment="Right"/>
+          <TextBlock Text="未提交 · 不是V0 · 未计算 · 不写入SQLite" Foreground="#D9E5EA" FontSize="11" Margin="0,5,0,0" HorizontalAlignment="Right"/>
+        </StackPanel>
+        <StackPanel><TextBlock Text="MS Project XML 导入预检" Foreground="White" FontSize="23" FontWeight="Bold"/>
+          <TextBlock Text="仅读取 .xml / MSPDI；二进制 .mpp 不支持" Foreground="#C2D1D8" FontSize="11" Margin="0,5,0,0"/></StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="0,12,0,12">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource Ux13Ink}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource RiskHigh}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+        <TextBlock Text="{Binding FileIdentityText}" Foreground="{DynamicResource Muted}" FontSize="10" TextTrimming="CharacterEllipsis" ToolTip="{Binding FileIdentityText}" Margin="0,3,10,0"/>
+        <TextBlock Text="{Binding OverviewText}" Foreground="{DynamicResource Ux13Teal}" FontSize="11" Margin="0,4,0,0"/>
+      </StackPanel>
+      <Button x:Name="ChooseMspdiFileButton" Grid.Column="1" Content="选择已有XML…" Click="OnChooseFile" Padding="16,8" Background="{DynamicResource Accent}" Foreground="White" BorderThickness="0" FontWeight="SemiBold" VerticalAlignment="Center"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="IsEnabled" Value="True"/><Style.Triggers><DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger></Style.Triggers></Style></Button.Style></Button>
+    </Grid>
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.55*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="White" Padding="10" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+        <DataGrid x:Name="TaskGrid" ItemsSource="{Binding Result.Tasks}" SelectedItem="{Binding SelectedTask,Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0" BorderThickness="0"
+                  EnableRowVirtualization="True" EnableColumnVirtualization="True" VirtualizingPanel.IsVirtualizing="True"
+                  VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Source UID" Binding="{Binding SourceUidRaw}" Width="90"/>
+            <DataGridTextColumn Header="源ID" Binding="{Binding SourceIdRaw}" Width="55"/>
+            <DataGridTextColumn Header="WBS" Binding="{Binding OutlineNumberRaw}" Width="82"/>
+            <DataGridTemplateColumn Header="任务名称（源值）" Width="*"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+              <TextBlock Text="{Binding NameRaw}" Margin="{Binding OutlineLevelRaw,Converter={StaticResource OutlineIndent}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip="{Binding NameRaw}"/>
+            </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+            <DataGridTextColumn Header="Start 原值" Binding="{Binding StartRaw}" Width="140"/>
+            <DataGridTextColumn Header="Finish 原值" Binding="{Binding FinishRaw}" Width="140"/>
+            <DataGridTextColumn Header="Duration 原值" Binding="{Binding DurationRaw}" Width="125"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+      <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Stretch" Background="{DynamicResource Line}"/>
+      <Grid Grid.Column="2" Margin="12,0,0,0">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="8"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Background="White" Padding="12" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+          <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <TextBlock Text="选中任务 · 源字段" Foreground="{DynamicResource Ux13Ink}" FontSize="14" FontWeight="Bold"/>
+            <StackPanel Grid.Row="1" Margin="0,8,0,8">
+              <TextBlock Text="{Binding SelectedTask.NameRaw,StringFormat='名称原值：{0}'}" Foreground="{DynamicResource Ux13Ink}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedTask.NameRaw}"/>
+              <TextBlock Text="{Binding SelectedTask.SourceUidRaw,StringFormat='Source UID：{0}'}" Foreground="{DynamicResource Muted}"/>
+              <TextBlock Text="{Binding SelectedTask.OutlineNumberRaw,StringFormat='OutlineNumber：{0}'}" Foreground="{DynamicResource Muted}"/>
+              <TextBlock Text="{Binding SelectedTaskCalendarText}" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+              <TextBlock Text="{Binding SelectedTask.ManualRaw,StringFormat=Manual 原值：{0}}" Foreground="{DynamicResource Muted}" Margin="0,4,0,0"/>
+              <TextBlock Text="{Binding SelectedTask.ConstraintTypeRaw,StringFormat=ConstraintType 原值：{0}}" Foreground="{DynamicResource Muted}"/>
+              <TextBlock Text="{Binding SelectedTask.ConstraintDateRaw,StringFormat=ConstraintDate 原值：{0}}" Foreground="{DynamicResource Muted}"/>
+              <TextBlock Text="{Binding SelectedTask.SummaryRaw,StringFormat='Summary原值：{0}'}" Foreground="{DynamicResource Muted}"/>
+              <TextBlock Text="{Binding SelectedTask.MilestoneRaw,StringFormat='Milestone原值：{0}'}" Foreground="{DynamicResource Muted}"/>
+            </StackPanel>
+            <DataGrid Grid.Row="2" ItemsSource="{Binding SelectedTaskLinks}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0" BorderThickness="0">
+              <DataGrid.Columns><DataGridTextColumn Header="前置 UID 原值" Binding="{Binding PredecessorUidRaw}" Width="*"/><DataGridTextColumn Header="Type 原值" Binding="{Binding TypeRaw}" Width="70"/><DataGridTextColumn Header="关系类型（源枚举）" Binding="{Binding TypeLabel}" Width="190"/><DataGridTextColumn Header="LinkLag 原值" Binding="{Binding LinkLagRaw}" Width="105"/><DataGridTextColumn Header="LagFormat 原值" Binding="{Binding LagFormatRaw}" Width="110"/><DataGridTextColumn Header="CrossProject" Binding="{Binding CrossProjectRaw}" Width="90"/></DataGrid.Columns>
+            </DataGrid>
+          </Grid>
+        </Border>
+        <GridSplitter Grid.Row="1" Height="8" VerticalAlignment="Stretch" Background="{DynamicResource Line}"/>
+        <Border Grid.Row="2" Background="White" Padding="12" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+          <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <TextBlock Text="预检诊断 · 日历定义" Foreground="{DynamicResource Ux13Ink}" FontSize="14" FontWeight="Bold" Margin="0,0,0,8"/>
+            <TabControl x:Name="PreflightTabs" Grid.Row="1">
+              <TabItem Header="诊断"><DataGrid ItemsSource="{Binding Result.Diagnostics}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0" BorderThickness="0">
+                <DataGrid.Columns><DataGridTextColumn Header="级别" Binding="{Binding Severity}" Width="85"/><DataGridTextColumn Header="规则" Binding="{Binding RuleId}" Width="165"/><DataGridTextColumn Header="Task UID" Binding="{Binding SourceTaskUid}" Width="75"/><DataGridTextColumn Header="字段路径" Binding="{Binding FieldPath}" Width="180"/><DataGridTextColumn Header="说明" Binding="{Binding Message}" Width="*"/></DataGrid.Columns>
+              </DataGrid></TabItem>
+              <TabItem Header="源日历"><DataGrid ItemsSource="{Binding Result.Calendars}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0" BorderThickness="0">
+                <DataGrid.Columns><DataGridTextColumn Header="Calendar UID" Binding="{Binding UidRaw}" Width="100"/><DataGridTextColumn Header="名称原值" Binding="{Binding NameRaw}" Width="*"/><DataGridTextColumn Header="Base UID" Binding="{Binding BaseCalendarUidRaw}" Width="90"/><DataGridTextColumn Header="工作时段原文" Binding="{Binding WorkingTimeRaw.Count}" Width="100"/></DataGrid.Columns>
+              </DataGrid></TabItem>
+              <TabItem Header="映射差异 / 风险">
+                <Grid Margin="5">
+                  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                  <StackPanel>
+                    <TextBlock Text="{Binding MappingStatusText}" Foreground="{DynamicResource Ux13Ink}" FontWeight="Bold" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding OverallGateText}" Foreground="{DynamicResource RiskHigh}" Margin="0,3,0,2" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding MappingCountsText}" Foreground="{DynamicResource RiskHigh}" Margin="0,3,0,6"/>
+                  </StackPanel>
+                  <WrapPanel Grid.Row="1" Margin="0,0,0,6">
+                    <Button Content="导出决策案卷…" Click="OnExportDossier" IsEnabled="{Binding ExportDossierEnabled}" Margin="0,0,8,4" Padding="10,4"/>
+                    <TextBox Width="112" Margin="0,0,5,4" ToolTip="按 RuleId 筛选" Text="{Binding MappingRuleFilter,UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Width="86" Margin="0,0,5,4" ToolTip="按源 Task UID 筛选" Text="{Binding MappingUidFilter,UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Width="145" Margin="0,0,5,4" ToolTip="按源字段路径筛选" Text="{Binding MappingPathFilter,UpdateSourceTrigger=PropertyChanged}"/>
+                    <ComboBox Width="145" Margin="0,0,5,4" ItemsSource="{Binding MappingStatusOptions}" SelectedItem="{Binding MappingStatusFilter,UpdateSourceTrigger=PropertyChanged}" ToolTip="按映射状态筛选"/>
+                  </WrapPanel>
+                  <DataGrid Grid.Row="2" ItemsSource="{Binding FilteredMappingFindings}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeaderWidth="0" BorderThickness="0" EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="状态" Binding="{Binding StatusLabel}" Width="115"/>
+                      <DataGridTextColumn Header="RuleId" Binding="{Binding RuleId}" Width="150"/>
+                      <DataGridTextColumn Header="Task UID" Binding="{Binding SourceTaskUid}" Width="55"/>
+                      <DataGridTextColumn Header="源字段路径" Binding="{Binding FieldPath}" Width="155"/>
+                      <DataGridTextColumn Header="源原值" Binding="{Binding RawValue}" Width="100"/>
+                      <DataGridTextColumn Header="判断依据" Binding="{Binding Basis}" Width="1*"/>
+                      <DataGridTextColumn Header="所需决议" Binding="{Binding RequiredDecision}" Width="1*"/>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </Grid>
+              </TabItem>
+            </TabControl>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="3" Background="#EDF5F5" BorderBrush="{DynamicResource Accent}" BorderThickness="3,0,0,0" Padding="10" Margin="0,10,0,0">
+      <TextBlock Text="预检中间态仅驻留内存。不会生成正式CPM Request、ScheduleVersion或V0，也不会写入SQLite；未知日历、单位与关系语义不会被补造。" Foreground="{DynamicResource Ux13Ink}" TextWrapping="Wrap"/>
+    </Border>
+  </Grid>
+</Window>

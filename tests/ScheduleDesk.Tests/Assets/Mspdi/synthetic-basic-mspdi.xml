@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>Synthetic Build - PREVIEW ONLY</Name>
+  <Title>Not a real construction project</Title>
+  <SaveVersion>14</SaveVersion>
+  <Calendars>
+    <Calendar><UID>1</UID><Name>Synthetic Standard</Name><IsBaseCalendar>1</IsBaseCalendar></Calendar>
+  </Calendars>
+  <Tasks>
+    <Task><UID>0</UID><ID>0</ID><Name>Project Summary</Name><OutlineNumber>0</OutlineNumber><OutlineLevel>0</OutlineLevel><Summary>1</Summary></Task>
+    <Task><UID>1</UID><ID>1</ID><Name>基础工程</Name><OutlineNumber>1</OutlineNumber><OutlineLevel>1</OutlineLevel><Summary>1</Summary></Task>
+    <Task><UID>2</UID><ID>2</ID><Name>桩基础施工</Name><OutlineNumber>1.1</OutlineNumber><OutlineLevel>2</OutlineLevel><Summary>0</Summary><CalendarUID>1</CalendarUID><Start>2026-11-02T08:00:00</Start><Finish>2026-11-06T17:00:00</Finish><Duration>PT40H0M0S</Duration></Task>
+    <Task><UID>3</UID><ID>3</ID><Name>桩基检测</Name><OutlineNumber>1.2</OutlineNumber><OutlineLevel>2</OutlineLevel><Summary>0</Summary><CalendarUID>1</CalendarUID><Start>2026-11-09T08:00:00</Start><Finish>2026-11-10T17:00:00</Finish><Duration>PT16H0M0S</Duration>
+      <PredecessorLink><PredecessorUID>2</PredecessorUID><Type>1</Type><CrossProject>0</CrossProject><LinkLag>0</LinkLag></PredecessorLink>
+    </Task>
+  </Tasks>
+</Project>

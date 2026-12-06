@@ -1,0 +1,730 @@
+{
+  "fixtureSchemaVersion": "ScheduleCalculationFixture@1.1.0",
+  "caseId": "GD-016b",
+  "sourceHistory": {
+    "path": "history/r2-fixture.json",
+    "sha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+    "scheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6"
+  },
+  "sourceMappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+  "request": {
+    "requestSchemaVersion": "ScheduleCalculationRequest@1.1.0",
+    "projectId": "d1000000-0000-4000-8000-000000000001",
+    "scheduleVersionId": "cb550a7a-d4cb-5dbf-a487-1aeeb343ff30",
+    "sourceVersionKind": "SyntheticV0",
+    "sourceContentHash": null,
+    "purpose": "Baseline",
+    "rulesVersion": "CORE-M0-01-A2-RULES@1.0.0",
+    "supportProfileId": "BASELINE-CORE-A2",
+    "supportProfileVersion": "1.0.0",
+    "hashProfileVersion": "1.1.0",
+    "projectTimeZoneId": "Asia/Shanghai",
+    "timeZoneRulesVersion": null,
+    "instantQuantum": "Int64Seconds",
+    "durationQuantum": "Int64Seconds",
+    "lagQuantum": "Int64Seconds",
+    "projectEarliestStart": {
+      "localDateTime": "2027-01-08T08:00:00+08:00",
+      "utcEpochSeconds": 1799366400,
+      "sourcePrecision": "minute-as-written-in-existing-case-spec",
+      "originalOffset": "+08:00",
+      "sourceRecordId": "dbc58bba-f13c-5b0d-b27e-c3427f9a19fe",
+      "sourceRevisionId": "05886f7c-ab5c-5954-b016-eeffaea607be"
+    },
+    "calendarCoverageStart": "2027-01-03T00:00:00+08:00",
+    "calendarCoverageEndExclusive": "2027-01-15T00:00:00+08:00",
+    "dataDate": null,
+    "calendars": [
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "calendarKey": "C5",
+        "revisionId": "2c4ba4d1-8b56-56ae-9d7c-0945c0450309",
+        "revisionIdentityKind": "SyntheticStableFixtureIdentity",
+        "timeZoneId": "Asia/Shanghai",
+        "ruleDefinitionFromExistingCaseSpec": {
+          "kind": "weekly",
+          "workingDays": "Monday-Friday",
+          "sessions": [
+            "08:00-12:00",
+            "13:00-17:00"
+          ]
+        },
+        "coverageStart": "2027-01-03T00:00:00+08:00",
+        "coverageEndExclusive": "2027-01-15T00:00:00+08:00",
+        "resolvedWorkIntervals": [
+          {
+            "startLocalInclusive": "2027-01-04T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-04T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799020800,
+            "endUtcEpochSeconds": 1799035200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-04T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-04T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799038800,
+            "endUtcEpochSeconds": 1799053200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-05T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-05T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799107200,
+            "endUtcEpochSeconds": 1799121600,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-05T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-05T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799125200,
+            "endUtcEpochSeconds": 1799139600,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-06T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-06T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799193600,
+            "endUtcEpochSeconds": 1799208000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-06T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-06T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799211600,
+            "endUtcEpochSeconds": 1799226000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-07T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-07T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799280000,
+            "endUtcEpochSeconds": 1799294400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-07T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-07T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799298000,
+            "endUtcEpochSeconds": 1799312400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-08T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-08T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799366400,
+            "endUtcEpochSeconds": 1799380800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-08T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-08T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799384400,
+            "endUtcEpochSeconds": 1799398800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-11T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-11T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799625600,
+            "endUtcEpochSeconds": 1799640000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-11T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-11T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799643600,
+            "endUtcEpochSeconds": 1799658000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-12T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-12T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799712000,
+            "endUtcEpochSeconds": 1799726400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-12T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-12T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799730000,
+            "endUtcEpochSeconds": 1799744400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-13T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-13T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799798400,
+            "endUtcEpochSeconds": 1799812800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-13T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-13T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799816400,
+            "endUtcEpochSeconds": 1799830800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-14T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-14T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799884800,
+            "endUtcEpochSeconds": 1799899200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-14T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-14T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799902800,
+            "endUtcEpochSeconds": 1799917200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          }
+        ],
+        "contentHash": "sha256:abd82396ef10c9b6e20e581df17f5f8672affcc4f9975e7ac61948c0f2d81fcf",
+        "sourceArtifactRef": "6f6f120f-271a-53d8-80d2-37d4def545e0",
+        "resolutionStatus": "RESOLVED_FOR_FINITE_SYNTHETIC_FIXED_OFFSET_RANGE_ONLY",
+        "calendarRuleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "coverageStartUtcEpochSeconds": 1798905600,
+        "coverageEndExclusiveUtcEpochSeconds": 1799942400,
+        "utcOffsetProcessingBasis": "Explicit +08:00 from case specification; local-to-UTC conversion uses fixed offset arithmetic (subtract 28,800 seconds); intervals are half-open [start,end); no TZDB/system-zone conversion.",
+        "sourceRecordId": "6f6f120f-271a-53d8-80d2-37d4def545e0",
+        "syntheticSourceRecord": {
+          "recordId": "6f6f120f-271a-53d8-80d2-37d4def545e0",
+          "recordKind": "SyntheticCalendarDefinition",
+          "recordRevisionId": "98c97ba2-a6ef-5313-9836-3c07f7fc8f3c",
+          "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+          "sourceReference": {
+            "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+            "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+          },
+          "recordScope": "Fixture-only derivation; not an external/project evidence record",
+          "notExternalEvidence": true
+        },
+        "contentHashProfile": "SYNTHETIC-RESOLVED-CALENDAR-CONTENT-v1 (fixture-local; not the approved CORE CanonicalHashProfile)",
+        "contentHashCanonicalization": "UTF-8 without BOM; JSON object keys sorted lexicographically; compact separators comma/colon; UTF-8 strings; intervals kept in ascending startUtcEpochSeconds order; SHA-256 over selected content fields listed in CORE-M0-01-BASELINE-CONTRACT-R2-DRAFT.md."
+      },
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "calendarKey": "C7",
+        "revisionId": "15c0213d-15c3-5357-a2f3-1c3c857f643e",
+        "revisionIdentityKind": "SyntheticStableFixtureIdentity",
+        "timeZoneId": "Asia/Shanghai",
+        "ruleDefinitionFromExistingCaseSpec": {
+          "kind": "weekly",
+          "workingDays": "Monday-Sunday",
+          "sessions": [
+            "08:00-12:00",
+            "13:00-17:00"
+          ]
+        },
+        "coverageStart": "2027-01-03T00:00:00+08:00",
+        "coverageEndExclusive": "2027-01-15T00:00:00+08:00",
+        "resolvedWorkIntervals": [
+          {
+            "startLocalInclusive": "2027-01-03T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-03T12:00:00+08:00",
+            "startUtcEpochSeconds": 1798934400,
+            "endUtcEpochSeconds": 1798948800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-03T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-03T17:00:00+08:00",
+            "startUtcEpochSeconds": 1798952400,
+            "endUtcEpochSeconds": 1798966800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-04T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-04T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799020800,
+            "endUtcEpochSeconds": 1799035200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-04T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-04T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799038800,
+            "endUtcEpochSeconds": 1799053200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-05T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-05T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799107200,
+            "endUtcEpochSeconds": 1799121600,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-05T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-05T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799125200,
+            "endUtcEpochSeconds": 1799139600,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-06T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-06T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799193600,
+            "endUtcEpochSeconds": 1799208000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-06T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-06T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799211600,
+            "endUtcEpochSeconds": 1799226000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-07T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-07T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799280000,
+            "endUtcEpochSeconds": 1799294400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-07T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-07T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799298000,
+            "endUtcEpochSeconds": 1799312400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-08T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-08T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799366400,
+            "endUtcEpochSeconds": 1799380800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-08T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-08T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799384400,
+            "endUtcEpochSeconds": 1799398800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-09T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-09T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799452800,
+            "endUtcEpochSeconds": 1799467200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-09T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-09T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799470800,
+            "endUtcEpochSeconds": 1799485200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-10T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-10T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799539200,
+            "endUtcEpochSeconds": 1799553600,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-10T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-10T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799557200,
+            "endUtcEpochSeconds": 1799571600,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-11T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-11T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799625600,
+            "endUtcEpochSeconds": 1799640000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-11T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-11T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799643600,
+            "endUtcEpochSeconds": 1799658000,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-12T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-12T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799712000,
+            "endUtcEpochSeconds": 1799726400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-12T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-12T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799730000,
+            "endUtcEpochSeconds": 1799744400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-13T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-13T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799798400,
+            "endUtcEpochSeconds": 1799812800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-13T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-13T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799816400,
+            "endUtcEpochSeconds": 1799830800,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-14T08:00:00+08:00",
+            "endLocalExclusive": "2027-01-14T12:00:00+08:00",
+            "startUtcEpochSeconds": 1799884800,
+            "endUtcEpochSeconds": 1799899200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          },
+          {
+            "startLocalInclusive": "2027-01-14T13:00:00+08:00",
+            "endLocalExclusive": "2027-01-14T17:00:00+08:00",
+            "startUtcEpochSeconds": 1799902800,
+            "endUtcEpochSeconds": 1799917200,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          }
+        ],
+        "contentHash": "sha256:78c0863de33f03f56bb25637a9b549f9147010379a86b66ab33e0b418ac2e19f",
+        "sourceArtifactRef": "5fb0e613-9dda-5dec-ad93-3572072dda15",
+        "resolutionStatus": "RESOLVED_FOR_FINITE_SYNTHETIC_FIXED_OFFSET_RANGE_ONLY",
+        "calendarRuleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "coverageStartUtcEpochSeconds": 1798905600,
+        "coverageEndExclusiveUtcEpochSeconds": 1799942400,
+        "utcOffsetProcessingBasis": "Explicit +08:00 from case specification; local-to-UTC conversion uses fixed offset arithmetic (subtract 28,800 seconds); intervals are half-open [start,end); no TZDB/system-zone conversion.",
+        "sourceRecordId": "5fb0e613-9dda-5dec-ad93-3572072dda15",
+        "syntheticSourceRecord": {
+          "recordId": "5fb0e613-9dda-5dec-ad93-3572072dda15",
+          "recordKind": "SyntheticCalendarDefinition",
+          "recordRevisionId": "37b4fee2-5377-5724-a3e8-f200e3f65274",
+          "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+          "sourceReference": {
+            "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+            "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+          },
+          "recordScope": "Fixture-only derivation; not an external/project evidence record",
+          "notExternalEvidence": true
+        },
+        "contentHashProfile": "SYNTHETIC-RESOLVED-CALENDAR-CONTENT-v1 (fixture-local; not the approved CORE CanonicalHashProfile)",
+        "contentHashCanonicalization": "UTF-8 without BOM; JSON object keys sorted lexicographically; compact separators comma/colon; UTF-8 strings; intervals kept in ascending startUtcEpochSeconds order; SHA-256 over selected content fields listed in CORE-M0-01-BASELINE-CONTRACT-R2-DRAFT.md."
+      },
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000001",
+        "calendarKey": "C24",
+        "revisionId": "12ae9ab3-a8cb-5550-8e75-d776abcbdb41",
+        "revisionIdentityKind": "SyntheticStableFixtureIdentity",
+        "timeZoneId": "Asia/Shanghai",
+        "ruleDefinitionFromExistingCaseSpec": {
+          "kind": "continuous",
+          "weeklyPattern": "all days, 00:00-24:00"
+        },
+        "coverageStart": "2027-01-03T00:00:00+08:00",
+        "coverageEndExclusive": "2027-01-15T00:00:00+08:00",
+        "resolvedWorkIntervals": [
+          {
+            "startLocalInclusive": "2027-01-03T00:00:00+08:00",
+            "endLocalExclusive": "2027-01-15T00:00:00+08:00",
+            "startUtcEpochSeconds": 1798905600,
+            "endUtcEpochSeconds": 1799942400,
+            "utcOffsetSeconds": 28800,
+            "utcConversionRule": "RFC3339 explicit +08:00; UTC epoch seconds = local wall value minus 28800; no host timezone or TZDB lookup"
+          }
+        ],
+        "contentHash": "sha256:40401b4911b6dd95946e4976c596590446f0fdbdc3a27685e807629a012fd1cc",
+        "sourceArtifactRef": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "resolutionStatus": "RESOLVED_FOR_FINITE_SYNTHETIC_FIXED_OFFSET_RANGE_ONLY",
+        "calendarRuleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "coverageStartUtcEpochSeconds": 1798905600,
+        "coverageEndExclusiveUtcEpochSeconds": 1799942400,
+        "utcOffsetProcessingBasis": "Explicit +08:00 from case specification; local-to-UTC conversion uses fixed offset arithmetic (subtract 28,800 seconds); intervals are half-open [start,end); no TZDB/system-zone conversion.",
+        "sourceRecordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "syntheticSourceRecord": {
+          "recordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+          "recordKind": "SyntheticCalendarDefinition",
+          "recordRevisionId": "e63cbca0-28a6-5a9c-b600-5aeb08be36c6",
+          "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+          "sourceReference": {
+            "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+            "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+          },
+          "recordScope": "Fixture-only derivation; not an external/project evidence record",
+          "notExternalEvidence": true
+        },
+        "contentHashProfile": "SYNTHETIC-RESOLVED-CALENDAR-CONTENT-v1 (fixture-local; not the approved CORE CanonicalHashProfile)",
+        "contentHashCanonicalization": "UTF-8 without BOM; JSON object keys sorted lexicographically; compact separators comma/colon; UTF-8 strings; intervals kept in ascending startUtcEpochSeconds order; SHA-256 over selected content fields listed in CORE-M0-01-BASELINE-CONTRACT-R2-DRAFT.md."
+      }
+    ],
+    "activities": [
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000001",
+        "activityRevisionId": "2ab6573c-9b01-5db9-95ef-e7504a11cfbb",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "1.0",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-016b/activities/A/duration",
+          "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+          "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e",
+          "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+        },
+        "calculationDurationSeconds": 28800,
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "sourceRecordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+        "sourceRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e"
+      },
+      {
+        "taskId": "a2000000-0000-4000-8000-000000000002",
+        "activityRevisionId": "f4cb87e6-1457-56c8-adf7-204c114aff42",
+        "nodeKind": "CpmActivity",
+        "originalDuration": {
+          "value": "0.5",
+          "unit": "WorkingDay",
+          "projectMinutesPerWorkingDay": 480,
+          "sourceFieldPath": "fixture/GD-016b/activities/B/duration",
+          "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+          "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea",
+          "sourcePrecision": "Decimal-text-from-synthetic-fixture"
+        },
+        "calculationDurationSeconds": 14400,
+        "calendarId": "c3000000-0000-4000-8000-000000000003",
+        "sourceRecordId": "799982a4-b033-502f-bd85-b5f561251626",
+        "sourceRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea"
+      }
+    ],
+    "relationships": [
+      {
+        "relationId": "b3000000-0000-4000-8000-000000000001",
+        "revisionId": "caffe46e-cb88-5dac-afed-fd9d9da362fc",
+        "predecessorTaskId": "a2000000-0000-4000-8000-000000000001",
+        "successorTaskId": "a2000000-0000-4000-8000-000000000002",
+        "kind": "FS",
+        "lagSeconds": 7200,
+        "lagCalendarId": "c3000000-0000-4000-8000-000000000001",
+        "scope": "CpmLogic",
+        "sourceArtifactRef": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "originalLag": {
+          "value": "120",
+          "unit": "Minute",
+          "conversionBasis": {
+            "secondsPerUnitNumerator": 60,
+            "secondsPerUnitDenominator": 1,
+            "calculation": "exact decimal value × 60; require integral Int64 seconds; checked range; no rounding"
+          },
+          "sourceFieldPath": "fixture/GD-016b/relationships/b3000000-0000-4000-8000-000000000001/lag",
+          "sourcePrecision": "minute-as-written-in-existing-case-spec",
+          "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+          "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+        },
+        "sourceRecordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "sourceRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7"
+      }
+    ],
+    "constraints": [],
+    "analysisTargets": [
+      {
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "targetTaskId": "a2000000-0000-4000-8000-000000000002",
+        "endpoint": "Finish",
+        "targetDate": null,
+        "targetSourceRef": {
+          "recordId": "fb84e63f-e212-542f-a529-9b93b46c1144",
+          "revisionId": "4f339cf2-11e9-5ce7-8d1a-02d998ae5133",
+          "sourceFieldPath": "request.analysisTargets[scopeId=d5000000-0000-4000-8000-000000000001]"
+        },
+        "anchorBasis": "EarliestAchievableEndpoint",
+        "targetSource": "Analysis"
+      }
+    ],
+    "actuals": [],
+    "remainingWorkRecords": [],
+    "excludedInputs": [],
+    "scheduleVersionIdentityKind": "SyntheticStableFixtureIdentity",
+    "timeBasis": "BaselineNetwork",
+    "timeZoneResolution": {
+      "requestedZoneId": "Asia/Shanghai",
+      "timeZoneRulesVersion": null,
+      "resolutionBasis": "All case instants and resolved intervals use the explicit +08:00 offset in the existing synthetic case definition; UTC epoch seconds are computed by fixed-offset arithmetic; no runtime TZDB lookup is used.",
+      "zoneRuleBlocker": "Asia/Shanghai IANA/TZDB rules version is not pinned; this fixed-offset fixture does not claim general timezone-rule reproducibility."
+    },
+    "constraintAuthority": "Request.constraints is the sole authoritative constraint collection; each item carries appliesToTaskId. Activities do not embed duplicate constraint arrays.",
+    "hashProfileId": "CORE-CANONICAL",
+    "syntheticSourceRecords": [
+      {
+        "recordId": "d67c694d-1908-5faf-b4f2-822a5af325cb",
+        "recordRevisionId": "ac4398fd-e22b-5129-b647-4fad3f94b62e",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-016b",
+          "sourceFixtureSha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+          "sourceScheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6",
+          "sourceEntityId": "a2000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": "57b50d72-88cb-5964-8f8a-3175f700153a",
+          "sourceFieldPaths": [
+            "fixture/GD-016b/activities/A/duration"
+          ]
+        }
+      },
+      {
+        "recordId": "799982a4-b033-502f-bd85-b5f561251626",
+        "recordRevisionId": "50ebcf6b-4015-59e3-8dd9-c0052fb4c9ea",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-016b",
+          "sourceFixtureSha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+          "sourceScheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6",
+          "sourceEntityId": "a2000000-0000-4000-8000-000000000002",
+          "sourceEntityRevisionId": "d06b2140-edcb-5e83-b27b-695fa87ef9db",
+          "sourceFieldPaths": [
+            "fixture/GD-016b/activities/B/duration"
+          ]
+        }
+      },
+      {
+        "recordId": "c088d7d7-0fa1-53e5-940e-d7d6a71363b2",
+        "recordRevisionId": "5986699d-c1f9-5c3d-9dbc-14f86a1d06c7",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-016b",
+          "sourceFixtureSha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+          "sourceScheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6",
+          "sourceEntityId": "b3000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": "05e881d7-5077-578c-b4e5-1983b2401439",
+          "sourceFieldPaths": [
+            "fixture/GD-016b/relationships/b3000000-0000-4000-8000-000000000001/lag"
+          ]
+        }
+      },
+      {
+        "recordId": "fb84e63f-e212-542f-a529-9b93b46c1144",
+        "recordRevisionId": "4f339cf2-11e9-5ce7-8d1a-02d998ae5133",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-016b",
+          "sourceFixtureSha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+          "sourceScheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6",
+          "sourceEntityId": "d5000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": null,
+          "sourceFieldPaths": [
+            "request.analysisTargets[scopeId=d5000000-0000-4000-8000-000000000001]"
+          ]
+        }
+      },
+      {
+        "recordId": "dbc58bba-f13c-5b0d-b27e-c3427f9a19fe",
+        "recordRevisionId": "05886f7c-ab5c-5954-b016-eeffaea607be",
+        "recordKind": "SyntheticFixtureMapping",
+        "synthetic": true,
+        "notExternalEvidence": true,
+        "mappingRevision": "A2-SOURCE-MAPPING@1.0.0",
+        "basis": {
+          "sourceFixtureId": "GD-016b",
+          "sourceFixtureSha256": "80f91c4403067c67c6e67e449d2856298780c8c541ac812e65ed6c01efa3786a",
+          "sourceScheduleVersionId": "c5817955-225a-502f-8d7a-089c388db4b6",
+          "sourceEntityId": "d1000000-0000-4000-8000-000000000001",
+          "sourceEntityRevisionId": null,
+          "sourceFieldPaths": [
+            "request.projectEarliestStart"
+          ]
+        }
+      },
+      {
+        "recordId": "6f6f120f-271a-53d8-80d2-37d4def545e0",
+        "recordKind": "SyntheticCalendarDefinition",
+        "recordRevisionId": "98c97ba2-a6ef-5313-9836-3c07f7fc8f3c",
+        "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "sourceReference": {
+          "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+          "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+        },
+        "recordScope": "Fixture-only derivation; not an external/project evidence record",
+        "notExternalEvidence": true
+      },
+      {
+        "recordId": "5fb0e613-9dda-5dec-ad93-3572072dda15",
+        "recordKind": "SyntheticCalendarDefinition",
+        "recordRevisionId": "37b4fee2-5377-5724-a3e8-f200e3f65274",
+        "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "sourceReference": {
+          "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+          "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+        },
+        "recordScope": "Fixture-only derivation; not an external/project evidence record",
+        "notExternalEvidence": true
+      },
+      {
+        "recordId": "b9fa3071-109e-57a6-8767-09dca86f4974",
+        "recordKind": "SyntheticCalendarDefinition",
+        "recordRevisionId": "e63cbca0-28a6-5a9c-b600-5aeb08be36c6",
+        "ruleVersion": "SYNTH-CALENDAR-RECURRING-RULES-v1",
+        "sourceReference": {
+          "path": "docs/CORE-M0-01-GOLDEN-WAVE-A.md",
+          "description": "Existing synthetic recurring calendar rule in the Wave A definition"
+        },
+        "recordScope": "Fixture-only derivation; not an external/project evidence record",
+        "notExternalEvidence": true
+      }
+    ]
+  },
+  "lifecycle": {
+    "readyForFreeze": true,
+    "frozen": false
+  }
+}

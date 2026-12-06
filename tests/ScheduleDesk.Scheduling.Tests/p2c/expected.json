@@ -1,0 +1,112 @@
+{
+  "M1": {
+    "finish": "2026-01-06T10:00:00+08:00",
+    "driving": [
+      [
+        "A",
+        "A2",
+        "M1"
+      ],
+      [
+        "B",
+        "M1"
+      ]
+    ],
+    "edges": [
+      [
+        "A",
+        "A2"
+      ],
+      [
+        "A2",
+        "M1"
+      ],
+      [
+        "B",
+        "M1"
+      ]
+    ],
+    "near": [
+      [
+        "X",
+        "M1"
+      ]
+    ],
+    "gap": 3600,
+    "nearFinish": "2026-01-06T09:00:00+08:00",
+    "variances": [
+      [
+        "Contract",
+        "Late",
+        4,
+        39600,
+        1.375
+      ],
+      [
+        "ApprovedImplementation",
+        "Early",
+        0,
+        -7200,
+        -0.25
+      ],
+      [
+        "Internal",
+        "NotSupplied",
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "M2": {
+    "finish": "2026-01-07T09:00:00+08:00",
+    "driving": [
+      [
+        "C",
+        "C2",
+        "M2"
+      ]
+    ],
+    "edges": [
+      [
+        "C",
+        "C2"
+      ],
+      [
+        "C2",
+        "M2"
+      ]
+    ],
+    "near": [
+      [
+        "D",
+        "M2"
+      ]
+    ],
+    "gap": 3600,
+    "nearFinish": "2026-01-07T08:00:00+08:00",
+    "variances": [
+      [
+        "Contract",
+        "Late",
+        1,
+        86400,
+        3
+      ],
+      [
+        "ApprovedImplementation",
+        "NotSupplied",
+        null,
+        null,
+        null
+      ],
+      [
+        "Internal",
+        "Early",
+        0,
+        -10800,
+        -0.375
+      ]
+    ]
+  }
+}

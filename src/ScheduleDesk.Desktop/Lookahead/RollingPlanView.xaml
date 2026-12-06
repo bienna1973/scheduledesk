@@ -1,0 +1,256 @@
+<UserControl x:Class="ScheduleDesk.Desktop.Lookahead.RollingPlanView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ FontFamily="{DynamicResource UIFont}" Background="{DynamicResource Ux13Canvas}" Focusable="False" SizeChanged="OnResponsiveSizeChanged">
+ <UserControl.Resources>
+  <BooleanToVisibilityConverter x:Key="RollingBooleanVisibility"/>
+  <Style x:Key="RollingPanel" TargetType="Border" BasedOn="{StaticResource Ux13WorkSurface}"/>
+  <Style x:Key="RollingLinkButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{DynamicResource Ux13ActionSurface}"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="8,5"/><Setter Property="MinHeight" Value="30"/><Setter Property="FontSize" Value="10"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="LinkBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="2"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="LinkBorder" Property="Background" Value="{DynamicResource Ux13ActionHoverSurface}"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="LinkBorder" Property="Background" Value="{DynamicResource Ux13ActionPressedSurface}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="LinkBorder" Property="Background" Value="{DynamicResource Ux13ActionDisabledSurface}"/><Setter Property="Foreground" Value="{DynamicResource Ux13ActionDisabledText}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="RollingTaskCard" TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Stretch"/>
+   <Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0,0,0,8"/><Setter Property="Focusable" Value="True"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="CardBorder" Style="{StaticResource Ux13TaskBoard}" Background="{DynamicResource Ux13Mist}" Padding="12,10">
+     <ContentPresenter/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CardBorder" Property="Background" Value="#EEF4F6"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource Ux13Blue}"/></Trigger>
+     <DataTrigger Binding="{Binding IsSelected}" Value="True"><Setter TargetName="CardBorder" Property="Background" Value="#D5E9E9"/><Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource Ux13Teal}"/></DataTrigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="RollingCardSurface" TargetType="Border" BasedOn="{StaticResource Ux13TaskBoard}">
+   <Setter Property="Background" Value="{DynamicResource Ux13Mist}"/><Setter Property="Padding" Value="12,10"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding IsSelected}" Value="True"><Setter Property="Background" Value="#D5E9E9"/><Setter Property="BorderBrush" Value="{DynamicResource Ux13Teal}"/></DataTrigger>
+    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#EEF4F6"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <DataTemplate x:Key="RollingTaskTemplate">
+   <Grid Margin="0,0,0,8">
+    <Border Style="{StaticResource RollingCardSurface}">
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button Grid.Column="0" AutomationProperties.AutomationId="{Binding AutomationId}" AutomationProperties.Name="{Binding Name}" ToolTip="选择任务并查看Mock详情"
+       Command="{Binding DataContext.SelectTaskCommand,RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}"
+       Background="Transparent" BorderThickness="0" Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Focusable="True">
+       <Button.Template><ControlTemplate TargetType="Button"><ContentPresenter/></ControlTemplate></Button.Template>
+       <StackPanel>
+     <DockPanel LastChildFill="True">
+      <Border x:Name="StatusPill" DockPanel.Dock="Right" CornerRadius="3" Padding="6,3" Margin="6,0,0,0">
+       <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="#EEF2F4"/><Style.Triggers>
+        <DataTrigger Binding="{Binding StatusKey}" Value="ready"><Setter Property="Background" Value="#E1EFEA"/></DataTrigger>
+        <DataTrigger Binding="{Binding StatusKey}" Value="inprogress"><Setter Property="Background" Value="#E5EEF4"/></DataTrigger>
+        <DataTrigger Binding="{Binding StatusKey}" Value="blocked"><Setter Property="Background" Value="#F6E9D9"/></DataTrigger>
+       </Style.Triggers></Style></Border.Style>
+       <TextBlock x:Name="StatusText" Text="{Binding StatusLabel}" FontSize="10" FontWeight="SemiBold" TextWrapping="Wrap">
+        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Muted}"/><Style.Triggers>
+         <DataTrigger Binding="{Binding StatusKey}" Value="ready"><Setter Property="Foreground" Value="#246E5D"/></DataTrigger>
+         <DataTrigger Binding="{Binding StatusKey}" Value="inprogress"><Setter Property="Foreground" Value="#346F8B"/></DataTrigger>
+         <DataTrigger Binding="{Binding StatusKey}" Value="blocked"><Setter Property="Foreground" Value="{DynamicResource Ux13Amber}"/></DataTrigger>
+        </Style.Triggers></Style></TextBlock.Style>
+       </TextBlock>
+      </Border>
+      <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+     </DockPanel>
+     <WrapPanel Margin="0,5,0,0"><TextBlock Text="{Binding Discipline}" FontSize="10.5" Foreground="{DynamicResource Muted}"/><TextBlock Text=" · " FontSize="10.5" Foreground="{DynamicResource Muted}"/><TextBlock Text="{Binding Area}" FontSize="10.5" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/></WrapPanel>
+     <WrapPanel Margin="0,6,0,0"><TextBlock Text="计划" FontSize="10" Foreground="{DynamicResource Muted}" Margin="0,0,5,0"/><TextBlock Text="{Binding PlannedRangeLabel}" FontSize="10.5" FontWeight="SemiBold"/><TextBlock Text="  ·  责任" FontSize="10" Foreground="{DynamicResource Muted}" Margin="7,0,4,0"/><TextBlock Text="{Binding ResponsibleParty}" FontSize="10.5" TextWrapping="Wrap"/></WrapPanel>
+     <TextBlock Text="{Binding ConditionSummary}" FontSize="10.5" Foreground="{DynamicResource Ink}" TextWrapping="Wrap" Margin="0,7,0,0"/>
+     <TextBlock Text="{Binding ConstraintSummaryLabel}" FontSize="10" FontWeight="Bold" Foreground="#246E5D" Margin="0,5,0,0">
+      <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#246E5D"/><Style.Triggers><DataTrigger Binding="{Binding ConstraintSummaryKey}" Value="blocked"><Setter Property="Foreground" Value="#A33E38"/><Setter Property="FontWeight" Value="Bold"/></DataTrigger><DataTrigger Binding="{Binding ConstraintSummaryKey}" Value="pending"><Setter Property="Foreground" Value="#A56A20"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+     </TextBlock>
+     <TextBlock Text="执行状态与阻断条件冲突 · 待核实" FontSize="10" FontWeight="Bold" Foreground="#A33E38" Margin="0,4,0,0" Visibility="{Binding HasCurrentStatusConflict,Converter={StaticResource RollingBooleanVisibility}}"/>
+     <DockPanel Margin="0,7,0,0">
+      <Border x:Name="RiskPill" DockPanel.Dock="Right" CornerRadius="3" Padding="5,2" Margin="5,0,0,0">
+       <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="#EEF2F4"/><Style.Triggers>
+        <DataTrigger Binding="{Binding RiskKey}" Value="attention"><Setter Property="Background" Value="#FFF2E7"/></DataTrigger>
+        <DataTrigger Binding="{Binding RiskKey}" Value="high"><Setter Property="Background" Value="#FFF2F1"/></DataTrigger>
+       </Style.Triggers></Style></Border.Style>
+       <TextBlock Text="{Binding RiskLabel}" FontSize="9.5" FontWeight="SemiBold">
+        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="{DynamicResource Muted}"/><Style.Triggers>
+         <DataTrigger Binding="{Binding RiskKey}" Value="attention"><Setter Property="Foreground" Value="{DynamicResource RiskAttention}"/></DataTrigger>
+         <DataTrigger Binding="{Binding RiskKey}" Value="high"><Setter Property="Foreground" Value="{DynamicResource RiskHigh}"/></DataTrigger>
+        </Style.Triggers></Style></TextBlock.Style>
+       </TextBlock>
+      </Border>
+      <TextBlock Text="{Binding RelatedWorkItemLabel}" FontSize="9.5" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+     </DockPanel>
+       </StackPanel>
+      </Button>
+      <Button x:Name="ShowMainPlanButton" Grid.Column="1" Tag="{Binding RelatedScheduleTaskId}" IsEnabled="{Binding HasRelatedScheduleTask}"
+       Visibility="{Binding HasRelatedScheduleTask,Converter={StaticResource RollingBooleanVisibility}}" Style="{StaticResource RollingLinkButton}"
+       Click="OnShowMainPlan" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="按稳定 CPM TaskId 切换并定位到主计划" AutomationProperties.Name="查看关联主计划"><TextBlock Text="查看&#x0a;主计划" Foreground="White" TextAlignment="Center"/></Button>
+     </Grid>
+    </Border>
+   </Grid>
+  </DataTemplate>
+ </UserControl.Resources>
+ <ScrollViewer x:Name="RollingPageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+  <StackPanel x:Name="RollingPageContent" Margin="24,18,24,24">
+   <Border x:Name="RollingHero" Style="{StaticResource Ux13Band}" Background="{DynamicResource Ux13Navy}" Padding="24,19" Margin="0,0,0,14">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center">
+      <TextBlock Text="FIELD EXECUTION / THREE-WEEK LOOKAHEAD" FontSize="10" FontWeight="Bold" Foreground="#74C8CD"/>
+      <TextBlock Text="三周滚动执行中心" FontSize="30" FontWeight="Bold" Foreground="White" Margin="0,4,0,2" TextWrapping="Wrap"/>
+      <TextBlock Text="本周兑现 · 下周准备 · 第三周风险前瞻" FontSize="13" FontWeight="SemiBold" Foreground="#D8E6EB"/>
+      <TextBlock Text="此页面为演示任务，不提交正式计划或现场实绩。" FontSize="11" Foreground="#AFC5CE" Margin="0,5,0,0" TextWrapping="Wrap"/>
+     </StackPanel>
+     <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="18,0,0,0">
+      <Border Background="#22515A" Padding="9,5" HorizontalAlignment="Right"><TextBlock Text="MOCK · 只读演示" FontSize="10" FontWeight="Bold" Foreground="#D7F0EE"/></Border>
+      <TextBlock Text="{Binding WeekOneRangeLabel}" FontSize="12" FontWeight="Bold" Foreground="White" Margin="0,10,0,0" HorizontalAlignment="Right"/>
+      <TextBlock Text="三周执行任务" FontSize="10" Foreground="#AFC5CE" Margin="0,2,0,0" HorizontalAlignment="Right"/>
+      <TextBlock Text="{Binding AllTasks.Count}" FontSize="32" FontWeight="Bold" Foreground="White" HorizontalAlignment="Right"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+
+   <Border Style="{StaticResource RollingPanel}" Background="White" Padding="10,8" Margin="0,0,0,12">
+    <WrapPanel VerticalAlignment="Center">
+     <TextBlock Text="任务筛选" FontSize="10.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="3,0,9,0"/>
+     <TextBox x:Name="RollingTaskSearch" AutomationProperties.AutomationId="RollingTaskSearch" AutomationProperties.Name="搜索三周任务" Width="235" MinHeight="30" Padding="7,4" Margin="0,0,9,0" ToolTip="按工作名称、专业、区域、责任、条件或关联WBS搜索" Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}"/>
+     <ComboBox x:Name="RollingStatusFilter" AutomationProperties.AutomationId="RollingStatusFilter" AutomationProperties.Name="三周任务状态筛选" Width="150" MinHeight="30" SelectedValuePath="Tag" SelectedValue="{Binding StatusFilterKey}">
+      <ComboBoxItem Content="全部状态" Tag="all"/><ComboBoxItem Content="计划安排" Tag="Planned"/><ComboBoxItem Content="准备就绪" Tag="Ready"/><ComboBoxItem Content="执行中" Tag="InProgress"/><ComboBoxItem Content="受阻 / 待协调" Tag="Blocked"/>
+     </ComboBox>
+     <TextBlock Text="{Binding FilterStatusLabel}" Foreground="{DynamicResource Scenario}" FontSize="10" VerticalAlignment="Center" Margin="12,6,3,0" TextWrapping="Wrap"/>
+    </WrapPanel>
+   </Border>
+
+   <Grid x:Name="RollingWeeksGrid" Height="430" MinHeight="250">
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="*"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition x:Name="WeekOneColumn" Width="40*" MinWidth="0"/><ColumnDefinition x:Name="WeekTwoColumn" Width="32*" MinWidth="0"/><ColumnDefinition x:Name="WeekThreeColumn" Width="28*" MinWidth="0"/></Grid.ColumnDefinitions>
+    <Border x:Name="WeekOnePanel" AutomationProperties.AutomationId="WeekOnePanel" Style="{StaticResource RollingPanel}" Background="White" Margin="0,0,7,0" MinWidth="0">
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <StackPanel>
+       <Border Background="{DynamicResource Ux13Steel}" Padding="17,14" MinHeight="128">
+        <StackPanel><TextBlock Text="WEEK 01 · FIELD DELIVERY" FontSize="10" FontWeight="Bold" Foreground="#91D9D9"/><TextBlock Text="本周施工执行" FontSize="22" FontWeight="Bold" Foreground="White" Margin="0,5,0,2"/><TextBlock Text="{Binding WeekOneRangeLabel}" FontSize="12" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="{Binding WeekOneCountLabel}" FontSize="11" Foreground="#D2E3E8" Margin="0,4,0,0"/><TextBlock Text="{Binding WeekOneConditionsLabel}" FontSize="10" FontWeight="Bold" Foreground="#FFD4C9" Margin="0,7,0,0" TextWrapping="Wrap"/><TextBlock Text="{Binding WeekOneProgressMetricLabel}" FontSize="9.5" FontWeight="SemiBold" Foreground="#CDE8E7" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
+       </Border>
+      </StackPanel>
+      <ScrollViewer x:Name="WeekOneScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="10,9,7,2"><ItemsControl x:Name="WeekOneTaskList" ItemsSource="{Binding WeekOneTasks}" ItemTemplate="{StaticResource RollingTaskTemplate}"/></ScrollViewer>
+     </Grid>
+    </Border>
+    <Border x:Name="WeekTwoPanel" AutomationProperties.AutomationId="WeekTwoPanel" Grid.Column="1" Style="{StaticResource RollingPanel}" Background="{DynamicResource Ux13Mist}" Margin="0,0,7,0" MinWidth="0">
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <StackPanel>
+       <Border Background="{DynamicResource Ux13Blue}" Padding="16,14" MinHeight="128">
+        <StackPanel><TextBlock Text="WEEK 02 · READINESS" FontSize="10" FontWeight="Bold" Foreground="#D4E1E8"/><TextBlock Text="下周条件准备" FontSize="20" FontWeight="Bold" Foreground="White" Margin="0,5,0,2"/><TextBlock Text="{Binding WeekTwoRangeLabel}" FontSize="11" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="{Binding WeekTwoCountLabel}" FontSize="10.5" Foreground="#E0E9ED" Margin="0,4,0,0"/><TextBlock Text="{Binding WeekTwoConditionsLabel}" FontSize="10" FontWeight="Bold" Foreground="#FFE5B6" Margin="0,7,0,0" TextWrapping="Wrap"/></StackPanel>
+       </Border>
+      </StackPanel>
+      <ScrollViewer x:Name="WeekTwoScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="10,9,7,2"><ItemsControl x:Name="WeekTwoTaskList" ItemsSource="{Binding WeekTwoTasks}" ItemTemplate="{StaticResource RollingTaskTemplate}"/></ScrollViewer>
+     </Grid>
+    </Border>
+    <Border x:Name="WeekThreePanel" AutomationProperties.AutomationId="WeekThreePanel" Grid.Column="2" Style="{StaticResource RollingPanel}" Background="#F1E9E2" Margin="0" MinWidth="0">
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <StackPanel>
+       <Border Background="{DynamicResource Ux13Amber}" Padding="14,14" MinHeight="128">
+        <StackPanel><TextBlock Text="WEEK 03 · RISK OUTLOOK" FontSize="9.5" FontWeight="Bold" Foreground="#FFF8F0" TextWrapping="Wrap"/><TextBlock Text="第三周风险前瞻" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,5,0,2" TextWrapping="Wrap"/><TextBlock Text="{Binding WeekThreeRangeLabel}" FontSize="10.5" FontWeight="SemiBold" Foreground="White"/><TextBlock Text="{Binding WeekThreeCountLabel}" FontSize="10" Foreground="#FFF5EB" Margin="0,4,0,0"/><TextBlock Text="{Binding WeekThreeConditionsLabel}" FontSize="9.5" FontWeight="Bold" Foreground="#FFF5EB" Margin="0,7,0,0" TextWrapping="Wrap"/></StackPanel>
+       </Border>
+      </StackPanel>
+      <ScrollViewer x:Name="WeekThreeScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="10,9,7,2"><ItemsControl x:Name="WeekThreeTaskList" ItemsSource="{Binding WeekThreeTasks}" ItemTemplate="{StaticResource RollingTaskTemplate}"/></ScrollViewer>
+     </Grid>
+    </Border>
+   </Grid>
+
+   <Border x:Name="SelectedTaskPreview" AutomationProperties.AutomationId="SelectedRollingTaskPreview" Style="{StaticResource RollingPanel}" Background="{DynamicResource Ux13DetailSurface}" Padding="18,15" Margin="0,12,0,0">
+    <Grid Background="{DynamicResource Ux13DetailSurface}">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Grid.ColumnSpan="2" Background="{DynamicResource Ux13Navy}" Padding="8,6" Margin="0,0,0,6"><DockPanel>
+      <Border DockPanel.Dock="Right" Background="#22515A" CornerRadius="0" Padding="8,4"><TextBlock Text="只读预览 · 未写入计划" FontSize="10" FontWeight="SemiBold" Foreground="#D7F0EE"/></Border>
+      <TextBlock Text="选中任务 · Mock详情" FontSize="11" FontWeight="Bold" Foreground="White"/>
+     </DockPanel></Border>
+     <StackPanel Grid.Row="1" Margin="0,0,12,0">
+      <TextBlock Text="{Binding SelectedTask.Name,FallbackValue=请选择一项任务}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}" TextWrapping="Wrap"/>
+      <TextBlock Text="{Binding SelectedTask.Discipline}" FontSize="12" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,4,0,0"/>
+      <TextBlock Text="{Binding SelectedTask.RelatedWorkItemLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+     </StackPanel>
+     <StackPanel Grid.Row="1" Grid.Column="1">
+      <WrapPanel><TextBlock Text="区域：" FontSize="11" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTask.Area}" FontSize="11.5" Foreground="{DynamicResource Ux13DetailText}" TextWrapping="Wrap"/><TextBlock Text="　计划：" FontSize="11" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTask.PlannedRangeLabel}" FontSize="11.5" Foreground="{DynamicResource Ux13DetailText}"/></WrapPanel>
+      <WrapPanel Margin="0,6,0,0"><TextBlock Text="责任：" FontSize="11" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTask.ResponsibleParty}" FontSize="11.5" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="　状态：" FontSize="11" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTask.StatusLabel}" FontSize="11.5" Foreground="{DynamicResource Ux13DetailText}"/></WrapPanel>
+      <WrapPanel Margin="0,6,0,0"><TextBlock Text="条件 / 风险摘要：" FontSize="11" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTask.ConditionSummary}" FontSize="11.5" Foreground="{DynamicResource Ux13DetailText}" TextWrapping="Wrap"/></WrapPanel>
+      <TextBlock Text="{Binding SelectedTask.RelatedWorkItemLabel}" FontSize="11" Foreground="{DynamicResource Ux13Teal}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+      <Button x:Name="SelectedTaskMainPlanButton" Tag="{Binding SelectedTask.RelatedScheduleTaskId}" IsEnabled="{Binding SelectedTask.HasRelatedScheduleTask}"
+       Visibility="{Binding SelectedTask.HasRelatedScheduleTask,Converter={StaticResource RollingBooleanVisibility}}" Style="{StaticResource RollingLinkButton}"
+       Click="OnShowMainPlan" HorizontalAlignment="Left" Margin="0,8,0,0" ToolTip="{Binding SelectedTask.RelatedTaskIdLabel}"><TextBlock Text="查看主计划" Foreground="White"/></Button>
+      <TextBlock x:Name="CrossWorkspaceFeedback" FontSize="10" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,5,0,0" Visibility="Collapsed"/>
+     </StackPanel>
+     <TabControl x:Name="SelectedTaskDetailsTabs" Grid.Row="2" Grid.ColumnSpan="2" SelectedIndex="{Binding SelectedDetailTabIndex}" Margin="0,13,0,0" Background="{DynamicResource Ux13DetailSurface}" BorderThickness="0">
+      <TabControl.Resources><Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="{DynamicResource Ux13Mist}"/><Setter Property="Foreground" Value="{DynamicResource Ux13DetailText}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="6,5"/></Style><Style TargetType="DataGridCell"><Setter Property="Foreground" Value="{DynamicResource Ux13DetailText}"/><Setter Property="Padding" Value="5,3"/></Style><Style TargetType="ComboBox"><Setter Property="Background" Value="{DynamicResource Ux13Paper}"/><Setter Property="Foreground" Value="{DynamicResource Ux13DetailText}"/></Style></TabControl.Resources>
+      <TabControl.ItemContainerStyle><Style TargetType="TabItem"><Setter Property="Foreground" Value="{DynamicResource Ux13DetailText}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="13,7"/><Setter Property="MinWidth" Value="100"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem"><Border x:Name="TabHeader" Background="{DynamicResource Ux13TabRail}" Padding="{TemplateBinding Padding}" Margin="0,0,3,0"><ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="TabHeader" Property="Background" Value="{DynamicResource Ux13Teal}"/><Setter Property="Foreground" Value="White"/></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabHeader" Property="Background" Value="{DynamicResource Ux13TabHover}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="TabHeader" Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></TabControl.ItemContainerStyle>
+      <TabItem Header="施工条件" AutomationProperties.Name="施工条件详情">
+       <StackPanel Background="{DynamicResource Ux13DetailSurface}" Margin="10">
+        <DockPanel LastChildFill="True" Margin="0,0,0,8"><TextBlock DockPanel.Dock="Right" Text="MOCK · 不构成开工批准" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource Ux13DetailMuted}" Margin="10,0,0,0"/><StackPanel><TextBlock Text="施工条件与约束" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding SelectedConstraintsSummary}" FontSize="10.5" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,3,0,0" TextWrapping="Wrap"/></StackPanel></DockPanel>
+        <Border x:Name="ConditionFiltersSurface" Background="{DynamicResource Ux13Mist}" Padding="8,7" Margin="0,0,0,6"><WrapPanel>
+         <ComboBox AutomationProperties.Name="施工条件类别筛选" Width="175" MinHeight="29" Margin="0,0,7,4" SelectedValuePath="Tag" SelectedValue="{Binding ConstraintCategoryFilterKey}"><ComboBoxItem Content="全部条件类别" Tag="all"/><ComboBoxItem Content="图纸与技术文件" Tag="DrawingsAndTechnicalDocuments"/><ComboBoxItem Content="材料与设备" Tag="MaterialsAndEquipment"/><ComboBoxItem Content="工作面与工序移交" Tag="WorkfaceAndHandover"/><ComboBoxItem Content="劳动力与专业分包" Tag="LaborAndSubcontractors"/><ComboBoxItem Content="施工机械设备" Tag="PlantAndMachinery"/><ComboBoxItem Content="方案、安全与质量" Tag="MethodSafetyAndQuality"/><ComboBoxItem Content="专业接口与现场约束" Tag="InterfaceAndSiteConstraints"/></ComboBox>
+         <ComboBox AutomationProperties.Name="阻断与问题筛选" Width="145" MinHeight="29" Margin="0,0,7,4" SelectedValuePath="Tag" SelectedValue="{Binding ConstraintBlockerFilterKey}"><ComboBoxItem Content="全部状态" Tag="all"/><ComboBoxItem Content="仅已确认阻断" Tag="blocking"/><ComboBoxItem Content="仅未确认问题" Tag="issues"/></ComboBox>
+         <ComboBox AutomationProperties.Name="条件责任单位筛选" Width="160" MinHeight="29" Margin="0,0,7,4" SelectedValuePath="Tag" SelectedValue="{Binding ConstraintResponsibleFilter}"><ComboBoxItem Content="全部责任单位" Tag="all"/><ComboBoxItem Content="安全管理组" Tag="安全管理组"/><ComboBoxItem Content="技术负责人" Tag="技术负责人"/><ComboBoxItem Content="技术组" Tag="技术组"/><ComboBoxItem Content="土建协调组" Tag="土建协调组"/><ComboBoxItem Content="机电技术组" Tag="机电技术组"/><ComboBoxItem Content="总包协调组" Tag="总包协调组"/><ComboBoxItem Content="质量管理组" Tag="质量管理组"/><ComboBoxItem Content="材料设备组" Tag="材料设备组"/><ComboBoxItem Content="电气专业组" Tag="电气专业组"/><ComboBoxItem Content="土建施工员" Tag="土建施工员"/><ComboBoxItem Content="消防分包单位" Tag="消防分包单位"/><ComboBoxItem Content="机械设备组" Tag="机械设备组"/><ComboBoxItem Content="施工协调组" Tag="施工协调组"/><ComboBoxItem Content="围护施工班组" Tag="围护施工班组"/><ComboBoxItem Content="调试协调组" Tag="调试协调组"/></ComboBox>
+        </WrapPanel></Border>
+        <ScrollViewer MaxHeight="210" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><ItemsControl ItemsSource="{Binding SelectedTaskConstraints}"><ItemsControl.ItemTemplate><DataTemplate>
+         <Border Background="{DynamicResource Ux13TabRail}" Padding="10,8" Margin="0,0,0,5"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel><WrapPanel><TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="  ·  " Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding CategoryLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="  ·  " Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding RequiredLabel}" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/></WrapPanel>
+           <WrapPanel Margin="0,4,0,0"><TextBlock Text="{Binding ResponsibleParty}" FontSize="10" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="  ·  " Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding PlannedReleaseLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="  ·  " Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding StatusLabel}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ux13DangerText}"/></WrapPanel>
+           <TextBlock Text="{Binding DetailsLabel}" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}" TextWrapping="Wrap" Margin="0,3,0,0"/><TextBlock Text="{Binding CriticalLabel}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ux13DangerText}" Margin="0,3,0,0"/>
+          </StackPanel><Border Grid.Column="1" Background="{DynamicResource Ux13DangerSurface}" Padding="7,4" Margin="8,0,0,0" VerticalAlignment="Top"><Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding IsCriticalBlocker}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></Border.Style><TextBlock Text="强制门槛阻断" Foreground="{DynamicResource Ux13DangerText}" FontSize="9.5" FontWeight="Bold"/></Border>
+         </Grid></Border>
+        </DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+       </StackPanel>
+      </TabItem>
+      <TabItem Header="实际执行" AutomationProperties.Name="本周施工执行反馈">
+       <StackPanel Background="{DynamicResource Ux13DetailSurface}" Margin="10">
+        <TextBlock Text="{Binding SelectedTaskExecutionNotice}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,0,0,8" TextWrapping="Wrap"/>
+        <Border x:Name="CommitmentSummarySurface" Background="{DynamicResource Ux13Paper}" Padding="10,8" Margin="0,0,0,8" Visibility="{Binding HasSelectedWeekOneCommitment,Converter={StaticResource RollingBooleanVisibility}}">
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock Text="本周承诺与工作包" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding SelectedTaskCommitment.RelatedWorkPackageLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,3,0,0" TextWrapping="Wrap"/><TextBlock Text="{Binding SelectedTask.RelatedWorkItemLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailMuted}" TextWrapping="Wrap"/><TextBlock Text="{Binding SelectedTaskCommitment.RollingTaskIdLabel}" ToolTip="{Binding SelectedTaskCommitment.RollingTaskIdToolTip}" FontSize="9" Foreground="{DynamicResource Ux13Teal}"/></StackPanel>
+          <StackPanel Grid.Column="1"><TextBlock Text="计划施工日期 / 责任" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTaskCommitment.PlannedWorkDateLabel}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}" Margin="0,3,0,0"/><TextBlock Text="{Binding SelectedTaskCommitment.ResponsibleUnit}" FontSize="10.5" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding SelectedTaskCommitment.ResponsiblePerson}" FontSize="10" Foreground="{DynamicResource Ux13DetailMuted}"/></StackPanel>
+          <StackPanel Grid.Column="2"><TextBlock Text="计划总量 / 本周承诺" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBlock Text="{Binding SelectedTaskCommitment.PlannedQuantityLabel}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}" Margin="0,3,0,0"/><TextBlock Text="{Binding SelectedTaskCommitment.WeeklyCommitmentDisplayLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding SelectedTaskCommitment.CommitmentStatus}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ux13Teal}"/><TextBlock Text="{Binding SelectedTaskCommitment.CommitmentIdLabel}" ToolTip="{Binding SelectedTaskCommitment.CommitmentIdToolTip}" FontSize="9" Foreground="{DynamicResource Ux13Teal}"/></StackPanel>
+         </Grid>
+        </Border>
+        <TextBlock Text="现场 Mock 反馈记录 · 状态样例只读" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}" Margin="0,0,0,5"/>
+        <DataGrid x:Name="ProgressReportHistoryGrid" ItemsSource="{Binding SelectedTaskProgressReports}" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal" MaxHeight="145" MinHeight="85" Background="{DynamicResource Ux13Paper}" RowHeaderWidth="0" FontSize="10">
+         <DataGrid.Columns><DataGridTextColumn Header="实际施工日" Binding="{Binding ActualWorkDateLabel}" Width="90"/><DataGridTextColumn Header="填报时间" Binding="{Binding ReportedAtLabel}" Width="120"/><DataGridTextColumn Header="当日 / 累计工程量" Binding="{Binding QuantitySummaryLabel}" Width="145"/><DataGridTextColumn Header="完成率" Binding="{Binding CompletionPercentLabel}" Width="75"/><DataGridTextColumn Header="状态" Binding="{Binding StatusLabel}" Width="110"/><DataGridTextColumn Header="状态记录时间" Binding="{Binding StatusTimeLabel}" Width="130"/></DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Text="反馈百分比按填报来源展示；工程量进度与工期进度不自动等同。照片/证据仅保留引用字段，不上传文件。" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,5,0,10" TextWrapping="Wrap"/>
+        <Border x:Name="TemporaryProgressSurface" Background="{DynamicResource Ux13Paper}" Padding="12,10" Visibility="{Binding HasSelectedWeekOneCommitment,Converter={StaticResource RollingBooleanVisibility}}">
+         <StackPanel>
+          <DockPanel LastChildFill="True" Margin="0,0,0,7"><TextBlock DockPanel.Dock="Right" Text="窗口临时数据 · 不持久化" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Ux13Teal}" Margin="10,0,0,0"/><StackPanel><TextBlock Text="临时施工反馈" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding TemporaryProgressEntry.ProgressReportIdLabel}" ToolTip="{Binding TemporaryProgressEntry.ProgressReportIdToolTip}" FontSize="9" Foreground="{DynamicResource Ux13DetailMuted}"/></StackPanel></DockPanel>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+           <StackPanel Grid.Column="0" Margin="0,0,8,6"><TextBlock Text="实际施工日期（YYYY-MM-DD）" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressActualWorkDate" AutomationProperties.Name="实际施工日期" Text="{Binding TemporaryProgressEntry.ActualWorkDate,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Column="1" Margin="0,0,8,6"><TextBlock Text="填报日期（YYYY-MM-DD）" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressReportDate" AutomationProperties.Name="填报日期" Text="{Binding TemporaryProgressEntry.ReportDate,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Column="2" Margin="0,0,8,6"><TextBlock Text="当日完成工程量" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressDailyQuantity" AutomationProperties.Name="当日完成工程量" Text="{Binding TemporaryProgressEntry.DailyQuantity,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Column="3" Margin="0,0,0,6"><TextBlock Text="累计完成工程量" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressCumulativeQuantity" AutomationProperties.Name="累计完成工程量" Text="{Binding TemporaryProgressEntry.CumulativeQuantity,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,6"><TextBlock Text="完成百分比（0–100）" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressPercent" AutomationProperties.Name="完成百分比" Text="{Binding TemporaryProgressEntry.CompletionPercent,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,8,6"><TextBlock Text="填报人 / 责任人" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressReporter" AutomationProperties.Name="进度填报人" Text="{Binding TemporaryProgressEntry.Reporter,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Margin="0,0,0,6"><TextBlock Text="现场施工说明" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressDescription" AutomationProperties.Name="现场施工说明" Text="{Binding TemporaryProgressEntry.WorkDescription,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,8,5"><TextBlock Text="未完成 / 偏差原因" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressVarianceReason" AutomationProperties.Name="未完成或偏差原因" Text="{Binding TemporaryProgressEntry.VarianceReason,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+           <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Margin="0,0,0,5"><TextBlock Text="照片或证据引用（可选）" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}"/><TextBox x:Name="ProgressEvidenceReference" AutomationProperties.Name="照片或证据引用" Text="{Binding TemporaryProgressEntry.EvidenceReference,UpdateSourceTrigger=PropertyChanged}" MinHeight="28" Padding="5,3"/></StackPanel>
+          </Grid>
+          <TextBlock Text="{Binding TemporaryProgressEntry.PercentProvenanceLabel}" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}" TextWrapping="Wrap" Margin="0,2,0,5"/>
+          <TextBlock Text="{Binding TemporaryProgressEntry.ValidationLabel}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ux13DangerText}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+          <DockPanel><StackPanel Orientation="Horizontal"><Button Command="{Binding SaveTemporaryProgressDraftCommand}" Style="{StaticResource RollingLinkButton}" Margin="0,0,7,0"><TextBlock Text="暂存演示草稿" Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}"/></Button><Button x:Name="SimulateProgressSubmitButton" Command="{Binding SimulateProgressSubmitCommand}" IsEnabled="{Binding TemporaryProgressEntry.CanSimulateSubmit}" Style="{StaticResource RollingLinkButton}"><TextBlock Text="模拟提交（不保存）" Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}"/></Button></StackPanel><TextBlock DockPanel.Dock="Right" Text="{Binding TemporaryProgressEntry.StatusLabel}" Foreground="{DynamicResource Ux13Teal}" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/></DockPanel>
+         </StackPanel>
+        </Border>
+       </StackPanel>
+      </TabItem>
+      <TabItem Header="风险与问题" AutomationProperties.Name="施工状态冲突与风险">
+       <StackPanel Background="{DynamicResource Ux13DetailSurface}" Margin="10">
+        <Border x:Name="ExecutionConflictAlert" Background="{DynamicResource Ux13DangerSurface}" Padding="13,11" Margin="0,0,0,8" Visibility="{Binding HasSelectedExecutionConflict,Converter={StaticResource RollingBooleanVisibility}}">
+         <StackPanel><TextBlock Text="待核实的状态冲突" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Ux13DangerText}"/><TextBlock Text="{Binding SelectedExecutionConflict.TaskName}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}" Margin="0,4,0,0"/><TextBlock Text="{Binding SelectedExecutionConflict.AssessmentLabel}" FontSize="10.5" Foreground="{DynamicResource Ux13DangerText}" TextWrapping="Wrap" Margin="0,4,0,0"/></StackPanel>
+        </Border>
+        <TextBlock Text="当前执行状态" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding SelectedTask.StatusLabel}" FontSize="11" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,3,0,7"/>
+        <ItemsControl ItemsSource="{Binding SelectedExecutionConflict.BlockingConditions}"><ItemsControl.ItemTemplate><DataTemplate><Border Background="{DynamicResource Ux13TabRail}" Padding="10,8" Margin="0,0,0,5"><StackPanel><TextBlock Text="{Binding Name}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><TextBlock Text="{Binding StatusLabel}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ux13DangerText}" Margin="0,3,0,0"/><TextBlock Text="{Binding IssueReason}" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}" TextWrapping="Wrap" Margin="0,3,0,0"/><TextBlock Text="{Binding StatusTimeEvidenceLabel}" FontSize="9.5" Foreground="{DynamicResource Ux13DangerText}" Margin="0,3,0,0"/></StackPanel></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+        <TextBlock Text="{Binding SelectedExecutionConflict.TimeEvidenceLabel}" FontSize="10" Foreground="{DynamicResource Ux13DangerText}" TextWrapping="Wrap" Margin="0,3,0,6"/>
+        <TextBlock Text="执行反馈时间信息" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Ux13DetailText}"/><ItemsControl ItemsSource="{Binding SelectedTaskProgressReports}" Margin="0,4,0,7"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding TimeSummaryLabel}" FontSize="10" Foreground="{DynamicResource Ux13DetailText}" TextWrapping="Wrap"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+        <Button Command="{Binding ShowConditionsTabCommand}" Style="{StaticResource RollingLinkButton}" HorizontalAlignment="Left"><TextBlock Text="查看施工条件" Foreground="{Binding Foreground,RelativeSource={RelativeSource AncestorType=Button}}"/></Button>
+        <TextBlock Text="{Binding SelectedExecutionConflict.FutureInterfaceLabel}" FontSize="9.5" Foreground="{DynamicResource Ux13DetailMuted}" Margin="0,8,0,0"/>
+       </StackPanel>
+      </TabItem>
+     </TabControl>
+    </Grid>
+   </Border>
+  </StackPanel>
+ </ScrollViewer>
+</UserControl>

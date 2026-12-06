@@ -1,0 +1,6 @@
+{
+  "SecondsPerWorkingDay": 28800,
+  "NearThresholdSeconds": 3600,
+  "MaxPaths": 16,
+  "SearchBudget": 8192
+}

@@ -1,0 +1,27 @@
+{
+  "manifestSchemaVersion": "ScheduleDeskGoldenManifest@1.1.0",
+  "caseId": "GD-026-2",
+  "fixtureSchemaVersion": "ScheduleCalculationFixture@1.1.0",
+  "expectedSchemaVersion": "ScheduleCalculationExpectedEnvelope@1.1.0",
+  "contractVersions": {
+    "rules": "CORE-M0-01-A2-RULES@1.0.0",
+    "supportId": "BASELINE-CORE-A2",
+    "supportVersion": "1.0.0",
+    "request": "ScheduleCalculationRequest@1.1.0",
+    "result": "ScheduleCalculationResult@1.1.0",
+    "hashId": "CORE-CANONICAL",
+    "hashVersion": "1.1.0"
+  },
+  "fixturePath": "fixture.json",
+  "fixtureSha256": "212422e82c59ef52cacd29aad67cae23654f7294b1b000357924a6dd34d90997",
+  "expectedPath": "expected.json",
+  "expectedSha256": "a7b2c757e97f8ac372c58705c7fe71d995cc7db6688537090fad30514e9783dd",
+  "sourceHistoryPath": "history/r2-fixture.json",
+  "sourceHistorySha256": "ece46991197ca42826ffc1ca19ccc9fdbe6a00b5f8cfe67f1383e25053b569b9",
+  "inputHash": "sha256:9d1471e3403e8e3ddc54ef2f16209a980b32f58d46272f509d32a7929b3a372e",
+  "coreOutputHash": "sha256:b25b77e2cd2af417791d56a1fa830d3a04c36bc7d02f70d0c97752c03f414bc9",
+  "readyForFreeze": true,
+  "frozen": true,
+  "engineExecution": "NOT RUN",
+  "state": "Frozen"
+}

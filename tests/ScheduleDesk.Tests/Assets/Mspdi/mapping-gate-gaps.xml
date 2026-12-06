@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>Synthetic Mapping Gaps Only</Name>
+  <Calendars>
+    <Calendar><UID>1</UID><Name>Base A</Name><IsBaseCalendar>1</IsBaseCalendar><BaseCalendarUID>0</BaseCalendarUID>
+      <WeekDays><WeekDay><DayType>2</DayType><DayWorking>1</DayWorking><WorkingTimes><WorkingTime><FromTime>08:00:00</FromTime><ToTime>12:00:00</ToTime></WorkingTime></WorkingTimes></WeekDay></WeekDays>
+    </Calendar>
+  </Calendars>
+  <Tasks>
+    <Task><UID>0</UID><ID>0</ID><Name>Summary</Name><OutlineLevel>0</OutlineLevel><Summary>1</Summary></Task>
+    <Task><UID>1</UID><ID>1</ID><Name>Source Task A</Name><OutlineLevel>1</OutlineLevel><Summary>0</Summary><CalendarUID>1</CalendarUID><Start>2026-11-02T08:00:00</Start><Finish>2026-11-02T17:00:00</Finish><Duration>PT8H0M0S</Duration><Manual>1</Manual><ConstraintType>2</ConstraintType><ConstraintDate>2026-11-02T08:00:00</ConstraintDate></Task>
+    <Task><UID>2</UID><ID>2</ID><Name>Source Task B</Name><OutlineLevel>1</OutlineLevel><Summary>0</Summary><CalendarUID>1</CalendarUID><Start>2026-11-03T08:00:00</Start><Finish>2026-11-03T17:00:00</Finish><Duration>PT8H0M0S</Duration>
+      <PredecessorLink><PredecessorUID>1</PredecessorUID><Type>3</Type><LinkLag>600</LinkLag><LagFormat>7</LagFormat></PredecessorLink>
+    </Task>
+    <Task><UID>3</UID><ID>3</ID><Name>Source Task C</Name><OutlineLevel>1</OutlineLevel><Summary>0</Summary><CalendarUID>1</CalendarUID><Start>2026-11-03T08:00:00</Start><Finish>2026-11-03T08:00:00</Finish><Duration>PT0H0M0S</Duration><Milestone>1</Milestone><ActualStart>2026-11-03T08:00:00</ActualStart><ActualFinish>2026-11-03T08:00:00</ActualFinish></Task>
+  </Tasks>
+</Project>

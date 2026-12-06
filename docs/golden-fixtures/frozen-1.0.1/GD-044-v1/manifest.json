@@ -1,0 +1,39 @@
+{
+  "packageSchemaVersion": "GoldenFreezeCandidatePackage-1.0.1",
+  "caseId": "GD-044-v1",
+  "state": "Frozen",
+  "readyForFreeze": true,
+  "frozen": true,
+  "files": [
+    "fixture.json",
+    "expected.json"
+  ],
+  "sourceCandidateFixture": "../../r2-draft/GD-044-v1.json",
+  "sourceCandidateExpected": "../../r2-draft/expected/GD-044-v1.expected.json",
+  "rulesVersion": "CORE-M0-01-BASELINE-P0-1.0.0",
+  "supportProfile": {
+    "id": "BASELINE-CORE-A",
+    "version": "1.0.0"
+  },
+  "hashProfile": {
+    "id": "CORE-CANONICAL",
+    "version": "1.0.1"
+  },
+  "inputHash": "sha256:368a00393f8d580e600a0eb8c3e7f01821ff88cb6c6c10e3746643e729cf3d6c",
+  "coreOutputHash": "sha256:35608b429ba0c83aacb7ef958e20cedda61206fb14cca21c6044f2403fd76d7d",
+  "freezeAuthority": "User authorization in CORE-M0-01-GOLDEN-FREEZE-02; scope limited to GD-001 and GD-044-v1 with the recorded 1.0.1 hashes.",
+  "sourceFormalPackage1_0_0": "../../freeze-candidates-1.0.0/GD-044-v1/",
+  "resultSchemaVersion": "ScheduleCalculationResult-1.0.1",
+  "independentReviewArtifact": {
+    "path": "../../../reviews/CORE-M0-01-GOLDEN-FREEZE-01-独立复审结论.md",
+    "sha256": "1be0d1b77287b96a5d1cd4613d98bf4bb8fedb382f88e02d218543a363295d03"
+  },
+  "frozenIndependentReviewArtifact": {
+    "path": "../../../reviews/CORE-M0-01-GOLDEN-FREEZE-01B-独立审核记录.md",
+    "sha256": "90c1ea4752daaaa0b1aab6e1ca188f2cd44f55826348839a15bed759343231e8",
+    "recomputationScriptPath": "../../../reviews/CORE-M0-01-GOLDEN-FREEZE-01B-独立复算.py",
+    "recomputationScriptSha256": "a747bd540cbe58f1e3f2b78561f5d65f112405685b48f6f53c88da8cf8b91df2"
+  },
+  "approvalRecordPath": "../../../approvals/CORE-M0-01-GOLDEN-FREEZE-02-APPROVAL.md",
+  "resultContractChange": "Golden-authoring evidence removed from Result; authoritative task Float values and driver relation identities preserved."
+}

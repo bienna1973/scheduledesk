@@ -1,0 +1,276 @@
+{
+  "expectedSchemaVersion": "GoldenExpected-1.0.1",
+  "caseId": "GD-044-v1",
+  "state": "Frozen",
+  "readyForFreeze": true,
+  "frozen": true,
+  "requestIdentity": {
+    "projectId": "d1000000-0000-4000-8000-000000000001",
+    "scheduleVersionId": "461a2776-1a28-5d2d-82fd-0a909933ce0c",
+    "requestSchemaVersion": "ScheduleCalculationRequest-1.0.0",
+    "resultSchemaVersion": "ScheduleCalculationResult-1.0.1",
+    "rulesVersion": "CORE-M0-01-BASELINE-P0-1.0.0",
+    "supportProfileId": "BASELINE-CORE-A",
+    "supportProfileVersion": "1.0.0",
+    "hashProfileId": "CORE-CANONICAL",
+    "hashProfileVersion": "1.0.1"
+  },
+  "independentReviewEvidence": {
+    "artifactPath": "../../../reviews/CORE-M0-01-GOLDEN-FREEZE-01-独立复审结论.md",
+    "artifactSha256": "1be0d1b77287b96a5d1cd4613d98bf4bb8fedb382f88e02d218543a363295d03",
+    "summary": [
+      "Independent pure-Python canonicalization reproduced both formal InputHash/CoreOutputHash values and the fixed-vector digest.",
+      "Independent arithmetic confirmed the listed dates, 288-second conversion, and zero TF/FF for these limited C24/C5, FS+0, SNET, single-Finish cases.",
+      "The review explicitly states this is not CPM-engine execution or Golden freeze approval."
+    ],
+    "reviewerIdentityOrSignature": "Not stated in the source report",
+    "approvalTimestamp": "Not stated in the source report"
+  },
+  "verificationEvidence": {
+    "sourceCandidateExpected": "../../r2-draft/expected/GD-044-v1.expected.json",
+    "manualChecks": [
+      {
+        "check": "request schema and stable references",
+        "candidateOutcome": "Pass"
+      },
+      {
+        "check": "Decimal duration converts exactly to Int64 seconds",
+        "candidateOutcome": "Pass"
+      },
+      {
+        "check": "C5 calendar interval covers the complete task",
+        "candidateOutcome": "Pass"
+      },
+      {
+        "check": "network acyclicity and supported relation profile",
+        "candidateOutcome": "Pass"
+      }
+    ],
+    "diagnosticsEmitted": 0,
+    "note": "The positive fixture has no emitted diagnostics. Validation checks are recorded here and do not depend on an unapproved DiagnosticCode/Severity.",
+    "sourceFormalExpected1_0_0": "../../freeze-candidates-1.0.0/GD-044-v1/expected.json",
+    "resultContractRevision": "Removed Golden-authoring commentary fields from authoritative Result; preserved Float values, task IDs, relation IDs, and endpoint evidence. See 1.0.1 contract note.",
+    "frozenIndependentReviewEvidence": {
+      "artifactPath": "../../../reviews/CORE-M0-01-GOLDEN-FREEZE-01B-独立审核记录.md",
+      "artifactSha256": "90c1ea4752daaaa0b1aab6e1ca188f2cd44f55826348839a15bed759343231e8",
+      "recomputationScriptPath": "../../../reviews/CORE-M0-01-GOLDEN-FREEZE-01B-独立复算.py",
+      "recomputationScriptSha256": "a747bd540cbe58f1e3f2b78561f5d65f112405685b48f6f53c88da8cf8b91df2",
+      "scope": "Independent 1.0.1 file, canonical hash, limited arithmetic, Result projection, and package-integrity review; not CPM-engine execution."
+    },
+    "frozenApproval": {
+      "recordPath": "../../../approvals/CORE-M0-01-GOLDEN-FREEZE-02-APPROVAL.md",
+      "caseIds": ["GD-001", "GD-044-v1"],
+      "authorizationText": "批准正式冻结GD-001和GD-044-v1，使用ScheduleCalculationResult@1.0.1、CORE-CANONICAL@1.0.1及本次独立审核确认的四个Hash。",
+      "approvalTimestamp": "Not recorded in available user message",
+      "sourceUrlOrSignature": "Not available; not invented"
+    },
+    "movedOutOfResult": {
+      "taskFloatNotes": [
+        {
+          "taskId": "a2000000-0000-4000-8000-000000000001",
+          "floatCandidateBasis": "single positive-duration activity with earliest Finish target and no successor",
+          "floatEvidence": [
+            {
+              "metric": "TF",
+              "candidateSeconds": 0,
+              "basis": "LS equals ES and LF equals EF at the single earliest Finish target."
+            },
+            {
+              "metric": "FF",
+              "candidateSeconds": 0,
+              "basis": "terminal virtual boundary equals current earliest achievable target finish.",
+              "terminalBoundary": {
+                "utcEpochSeconds": 1799021088,
+                "localDateTime": "2027-01-04T08:04:48+08:00",
+                "originalOffset": "+08:00",
+                "sourcePrecision": "computed-to-second-from-integer-second-duration"
+              }
+            }
+          ]
+        }
+      ],
+      "drivingPathNotes": [
+        {
+          "taskIds": [
+            "a2000000-0000-4000-8000-000000000001"
+          ],
+          "relationIds": [],
+          "basis": "single activity from ProjectEarliestStart to earliest Finish target",
+          "candidate": true
+        }
+      ]
+    }
+  },
+  "derivedDisplayQuality": {
+    "value": "CompleteInDeclaredModel",
+    "authority": "DERIVED_DISPLAY_ONLY",
+    "basis": [
+      "calculationStatus=Computed",
+      "all required result fields present and valid"
+    ],
+    "includedInResult": false,
+    "includedInCoreOutputHash": false
+  },
+  "result": {
+    "resultSchemaVersion": "ScheduleCalculationResult-1.0.1",
+    "projectId": "d1000000-0000-4000-8000-000000000001",
+    "scheduleVersionId": "461a2776-1a28-5d2d-82fd-0a909933ce0c",
+    "timeBasis": "BaselineNetwork",
+    "rulesVersion": "CORE-M0-01-BASELINE-P0-1.0.0",
+    "supportProfileId": "BASELINE-CORE-A",
+    "supportProfileVersion": "1.0.0",
+    "dataDate": null,
+    "scopeResults": [
+      {
+        "scopeId": "d5000000-0000-4000-8000-000000000001",
+        "targetTaskId": "a2000000-0000-4000-8000-000000000001",
+        "targetEndpoint": "Finish",
+        "anchorBasis": "EarliestAchievableEndpoint",
+        "targetInstant": {
+          "utcEpochSeconds": 1799021088,
+          "localDateTime": "2027-01-04T08:04:48+08:00",
+          "originalOffset": "+08:00",
+          "sourcePrecision": "computed-to-second-from-integer-second-duration"
+        },
+        "scopeMembershipTaskIds": [
+          "a2000000-0000-4000-8000-000000000001"
+        ],
+        "tasks": [
+          {
+            "taskId": "a2000000-0000-4000-8000-000000000001",
+            "activityRevisionId": "a1e59e32-252b-5ab5-aeb9-62af16b09875",
+            "nodeKind": "CpmActivity",
+            "scopeMembership": "InScope",
+            "calendarId": "c3000000-0000-4000-8000-000000000002",
+            "calendarRevisionId": "2bd74fcc-3e35-5f7b-aa6e-151c38397202",
+            "originalDuration": {
+              "value": "0.01",
+              "unit": "WorkingDay",
+              "projectMinutesPerWorkingDay": 480,
+              "sourceFieldPath": "fixture/GD-044-v1/activities/A/duration",
+              "sourceRecordId": "be221723-becb-547a-b2a9-1924a1f6c292",
+              "sourceRevisionId": "5a3e1f38-e7f6-5d15-853b-74c63a6b3b52"
+            },
+            "durationSeconds": 288,
+            "es": {
+              "utcEpochSeconds": 1799020800,
+              "localDateTime": "2027-01-04T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "sourcePrecision": "computed-to-second-from-integer-second-duration"
+            },
+            "ef": {
+              "utcEpochSeconds": 1799021088,
+              "localDateTime": "2027-01-04T08:04:48+08:00",
+              "originalOffset": "+08:00",
+              "sourcePrecision": "computed-to-second-from-integer-second-duration"
+            },
+            "ls": {
+              "utcEpochSeconds": 1799020800,
+              "localDateTime": "2027-01-04T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "sourcePrecision": "computed-to-second-from-integer-second-duration"
+            },
+            "lf": {
+              "utcEpochSeconds": 1799021088,
+              "localDateTime": "2027-01-04T08:04:48+08:00",
+              "originalOffset": "+08:00",
+              "sourcePrecision": "computed-to-second-from-integer-second-duration"
+            },
+            "startFloatSeconds": 0,
+            "finishFloatSeconds": 0,
+            "totalFloatSeconds": 0,
+            "freeFloatSeconds": 0,
+            "forwardEvidence": [
+              {
+                "kind": "ProjectEarliestStartLowerBound",
+                "source": "request.projectEarliestStart",
+                "limit": {
+                  "utcEpochSeconds": 1799020800,
+                  "localDateTime": "2027-01-04T08:00:00+08:00",
+                  "originalOffset": "+08:00",
+                  "sourcePrecision": "computed-to-second-from-integer-second-duration"
+                },
+                "effective": true
+              }
+            ],
+            "backwardEvidence": [
+              {
+                "kind": "TerminalFinishTargetVirtualBoundary",
+                "scopeId": "d5000000-0000-4000-8000-000000000001",
+                "targetInstant": {
+                  "utcEpochSeconds": 1799021088,
+                  "localDateTime": "2027-01-04T08:04:48+08:00",
+                  "originalOffset": "+08:00",
+                  "sourcePrecision": "computed-to-second-from-integer-second-duration"
+                },
+                "basis": "current earliest achievable endpoint"
+              }
+            ],
+            "sourceRecordId": "be221723-becb-547a-b2a9-1924a1f6c292",
+            "sourceRevisionId": "5a3e1f38-e7f6-5d15-853b-74c63a6b3b52"
+          }
+        ],
+        "drivingPaths": [
+          {
+            "taskIds": [
+              "a2000000-0000-4000-8000-000000000001"
+            ],
+            "relationIds": []
+          }
+        ],
+        "milestones": [],
+        "diagnostics": []
+      }
+    ],
+    "effectiveRelationships": [],
+    "effectiveConstraints": [],
+    "calendarEvidence": [
+      {
+        "calendarId": "c3000000-0000-4000-8000-000000000002",
+        "revisionId": "2bd74fcc-3e35-5f7b-aa6e-151c38397202",
+        "calendarKey": "C5",
+        "resolvedIntervalsUsed": [
+          {
+            "start": {
+              "utcEpochSeconds": 1799020800,
+              "localDateTime": "2027-01-04T08:00:00+08:00",
+              "originalOffset": "+08:00",
+              "sourcePrecision": "computed-to-second-from-integer-second-duration"
+            },
+            "endExclusive": {
+              "utcEpochSeconds": 1799035200,
+              "localDateTime": "2027-01-04T12:00:00+08:00",
+              "originalOffset": "+08:00",
+              "sourcePrecision": "computed-to-second-from-integer-second-duration"
+            },
+            "intervalSemantics": "[start,end)"
+          }
+        ],
+        "sourceRecordId": "6f6f120f-271a-53d8-80d2-37d4def545e0",
+        "calendarSourceRevisionId": "98c97ba2-a6ef-5313-9836-3c07f7fc8f3c",
+        "fixedOffsetSeconds": 28800,
+        "tzdbVersion": null
+      }
+    ],
+    "durationConversionEvidence": {
+      "originalValue": "0.01",
+      "originalUnit": "WorkingDay",
+      "projectMinutesPerWorkingDay": 480,
+      "exactSeconds": "288",
+      "calculationDurationSeconds": 288,
+      "roundingApplied": false,
+      "sourceFieldPath": "fixture/GD-044-v1/activities/A/duration",
+      "sourceRecordId": "be221723-becb-547a-b2a9-1924a1f6c292",
+      "sourceRevisionId": "5a3e1f38-e7f6-5d15-853b-74c63a6b3b52"
+    },
+    "excludedSemantics": [],
+    "unsupportedSemantics": [],
+    "diagnostics": [],
+    "calculationStatus": "Computed"
+  },
+  "integrity": {
+    "inputHash": "sha256:368a00393f8d580e600a0eb8c3e7f01821ff88cb6c6c10e3746643e729cf3d6c",
+    "coreOutputHash": "sha256:35608b429ba0c83aacb7ef958e20cedda61206fb14cca21c6044f2403fd76d7d",
+    "profileStatus": "PUBLISHED_PROFILE_HASH_NOT_GOLDEN_FREEZE"
+  }
+}

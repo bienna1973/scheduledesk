@@ -1,0 +1,2626 @@
+{
+  "profileId": "CORE-CANONICAL",
+  "version": "1.1.0",
+  "projectionFields": [
+    "hashProfileId",
+    "hashProfileVersion",
+    "inputHash",
+    "result"
+  ],
+  "encoding": "UTF-8 without BOM; Unicode NFC; compact JSON; object keys sorted by Unicode code point; array order per registry; Int64 integers only; source Decimal retained as validated text; SHA-256 lowercase hex prefixed sha256:.",
+  "envelopeExcluded": [
+    "authoringEvidence",
+    "verificationEvidence",
+    "lifecycle",
+    "hashes",
+    "manifest",
+    "review signatures",
+    "test logs",
+    "execution environment"
+  ],
+  "inputWhitelist": {
+    "types": [
+      "object"
+    ],
+    "properties": {
+      "activities": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "activityRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "calculationDurationSeconds": {
+              "types": [
+                "integer"
+              ],
+              "required": true
+            },
+            "calendarId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "nodeKind": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "CpmActivity"
+              ]
+            },
+            "originalDuration": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "projectMinutesPerWorkingDay": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "sourceFieldPath": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourcePrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceRecordId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceRevisionId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "unit": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "value": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "taskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:taskId",
+        "unique": true,
+        "required": true
+      },
+      "actuals": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [],
+          "emptyOnly": true
+        },
+        "ordering": "string-set",
+        "unique": true,
+        "required": true
+      },
+      "analysisTargets": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "anchorBasis": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "EarliestAchievableEndpoint",
+                "ExplicitTargetDate"
+              ]
+            },
+            "endpoint": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "Finish"
+              ]
+            },
+            "scopeId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "targetDate": {
+              "types": [
+                "null",
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourcePrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceRecordId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceRevisionId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "targetSource": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "Analysis",
+                "Internal"
+              ]
+            },
+            "targetSourceRef": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "recordId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "revisionId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceFieldPath": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "targetTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:scopeId",
+        "unique": true,
+        "required": true
+      },
+      "calendarCoverageEndExclusive": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "calendarCoverageStart": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "calendars": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "calendarId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "calendarKey": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "C24",
+                "C5",
+                "C7"
+              ]
+            },
+            "calendarRuleVersion": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "contentHash": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "contentHashCanonicalization": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "contentHashProfile": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "coverageEndExclusive": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "coverageEndExclusiveUtcEpochSeconds": {
+              "types": [
+                "integer"
+              ],
+              "required": true
+            },
+            "coverageStart": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "coverageStartUtcEpochSeconds": {
+              "types": [
+                "integer"
+              ],
+              "required": true
+            },
+            "resolutionStatus": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "resolvedWorkIntervals": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "endLocalExclusive": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "endUtcEpochSeconds": {
+                    "types": [
+                      "integer"
+                    ],
+                    "required": true
+                  },
+                  "startLocalInclusive": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "startUtcEpochSeconds": {
+                    "types": [
+                      "integer"
+                    ],
+                    "required": true
+                  },
+                  "utcConversionRule": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "utcOffsetSeconds": {
+                    "types": [
+                      "integer"
+                    ],
+                    "required": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ordering": "tuple:startUtcEpochSeconds,endUtcEpochSeconds",
+              "unique": true,
+              "required": true
+            },
+            "revisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "revisionIdentityKind": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "ruleDefinitionFromExistingCaseSpec": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "kind": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sessions": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "ordering": "string-set",
+                  "unique": true,
+                  "required": false
+                },
+                "weeklyPattern": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": false
+                },
+                "workingDays": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": false
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "sourceArtifactRef": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "syntheticSourceRecord": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "notExternalEvidence": {
+                  "types": [
+                    "boolean"
+                  ],
+                  "required": true
+                },
+                "recordId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "recordKind": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "recordRevisionId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "recordScope": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "ruleVersion": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceReference": {
+                  "types": [
+                    "object"
+                  ],
+                  "properties": {
+                    "description": {
+                      "types": [
+                        "string"
+                      ],
+                      "required": true
+                    },
+                    "path": {
+                      "types": [
+                        "string"
+                      ],
+                      "required": true
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": true
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "timeZoneId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "utcOffsetProcessingBasis": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:calendarId",
+        "unique": true,
+        "required": true
+      },
+      "constraintAuthority": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "constraints": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "appliesToTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "constraintId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "instant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourcePrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "kind": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "SNET"
+              ]
+            },
+            "revisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceArtifactRef": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "strength": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:constraintId",
+        "unique": true,
+        "required": true
+      },
+      "dataDate": {
+        "types": [
+          "null"
+        ],
+        "required": true
+      },
+      "durationQuantum": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "excludedInputs": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [],
+          "emptyOnly": true
+        },
+        "ordering": "string-set",
+        "unique": true,
+        "required": true
+      },
+      "hashProfileId": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "CORE-CANONICAL"
+      },
+      "hashProfileVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "1.1.0"
+      },
+      "instantQuantum": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "lagQuantum": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "projectEarliestStart": {
+        "types": [
+          "object"
+        ],
+        "properties": {
+          "localDateTime": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "originalOffset": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "sourcePrecision": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "sourceRecordId": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "sourceRevisionId": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "utcEpochSeconds": {
+            "types": [
+              "integer"
+            ],
+            "required": true
+          }
+        },
+        "additionalProperties": false,
+        "required": true
+      },
+      "projectId": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "projectTimeZoneId": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "purpose": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "relationships": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "kind": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "FS"
+              ]
+            },
+            "lagCalendarId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "lagSeconds": {
+              "types": [
+                "integer"
+              ],
+              "required": true
+            },
+            "originalLag": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "conversionBasis": {
+                  "types": [
+                    "object"
+                  ],
+                  "properties": {
+                    "calculation": {
+                      "types": [
+                        "string"
+                      ],
+                      "required": true
+                    },
+                    "secondsPerUnitDenominator": {
+                      "types": [
+                        "integer"
+                      ],
+                      "required": true
+                    },
+                    "secondsPerUnitNumerator": {
+                      "types": [
+                        "integer"
+                      ],
+                      "required": true
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": true
+                },
+                "sourceFieldPath": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourcePrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceRecordId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "sourceRevisionId": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "unit": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                },
+                "value": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "predecessorTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "relationId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "revisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "scope": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceArtifactRef": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "successorTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:relationId",
+        "unique": true,
+        "required": true
+      },
+      "remainingWorkRecords": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [],
+          "emptyOnly": true
+        },
+        "ordering": "string-set",
+        "unique": true,
+        "required": true
+      },
+      "requestSchemaVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "ScheduleCalculationRequest@1.1.0"
+      },
+      "rulesVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "CORE-M0-01-A2-RULES@1.0.0"
+      },
+      "scheduleVersionId": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "scheduleVersionIdentityKind": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "sourceContentHash": {
+        "types": [
+          "null",
+          "string"
+        ],
+        "required": true
+      },
+      "sourceVersionKind": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "supportProfileId": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "BASELINE-CORE-A2"
+      },
+      "supportProfileVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "1.0.0"
+      },
+      "syntheticSourceRecords": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "discriminator": {
+            "property": "recordKind",
+            "variants": {
+              "SyntheticCalendarDefinition": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "recordId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "recordKind": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true,
+                    "enum": [
+                      "SyntheticCalendarDefinition"
+                    ]
+                  },
+                  "recordRevisionId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "ruleVersion": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "sourceReference": {
+                    "types": [
+                      "object"
+                    ],
+                    "properties": {
+                      "description": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "path": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  },
+                  "recordScope": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "notExternalEvidence": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "required": true,
+                    "const": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "SyntheticFixtureMapping": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "recordId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "recordRevisionId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "recordKind": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true,
+                    "enum": [
+                      "SyntheticFixtureMapping"
+                    ]
+                  },
+                  "synthetic": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "required": true,
+                    "const": true
+                  },
+                  "notExternalEvidence": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "required": true,
+                    "const": true
+                  },
+                  "mappingRevision": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true,
+                    "const": "A2-SOURCE-MAPPING@1.0.0"
+                  },
+                  "basis": {
+                    "types": [
+                      "object"
+                    ],
+                    "properties": {
+                      "sourceEntityId": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourceEntityRevisionId": {
+                        "types": [
+                          "null",
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourceFieldPaths": {
+                        "types": [
+                          "array"
+                        ],
+                        "items": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "ordering": "string-set",
+                        "unique": true,
+                        "required": true
+                      },
+                      "sourceFixtureId": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourceFixtureSha256": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourceScheduleVersionId": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "ordering": "key:recordId",
+        "unique": true,
+        "required": true
+      },
+      "timeBasis": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "BaselineNetwork"
+      },
+      "timeZoneResolution": {
+        "types": [
+          "object"
+        ],
+        "properties": {
+          "requestedZoneId": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "resolutionBasis": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          },
+          "timeZoneRulesVersion": {
+            "types": [
+              "null"
+            ],
+            "required": true
+          },
+          "zoneRuleBlocker": {
+            "types": [
+              "string"
+            ],
+            "required": true
+          }
+        },
+        "additionalProperties": false,
+        "required": true
+      },
+      "timeZoneRulesVersion": {
+        "types": [
+          "null"
+        ],
+        "required": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "resultWhitelist": {
+    "types": [
+      "object"
+    ],
+    "properties": {
+      "calculationStatus": {
+        "types": [
+          "string"
+        ],
+        "enum": [
+          "Computed",
+          "Limited",
+          "Blocked"
+        ],
+        "required": true
+      },
+      "calendarEvidence": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "calendarId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "calendarRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "contentHash": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:calendarId",
+        "unique": true,
+        "required": true
+      },
+      "dataDate": {
+        "types": [
+          "null"
+        ],
+        "required": true
+      },
+      "diagnostics": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "affectedCalendarIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "affectedRelationIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "affectedTaskIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "code": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "A2_TARGET_SHORTFALL",
+                "A2_UNSUPPORTED_SEMANTIC",
+                "A2_INVALID_REFERENCE_OR_CYCLE",
+                "A2_CALENDAR_COVERAGE",
+                "A2_FREE_FLOAT_BOUND_UNPROVEN",
+                "A2_PRECISION_UNSUPPORTED",
+                "A2_INCONSISTENT_INPUT"
+              ]
+            },
+            "diagnosticId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "scopeId": {
+              "types": [
+                "null",
+                "string"
+              ],
+              "required": true
+            },
+            "severity": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "Error",
+                "Warning",
+                "Advisory"
+              ]
+            },
+            "sourceRecordIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:diagnosticId",
+        "unique": true,
+        "required": true
+      },
+      "effectiveConstraints": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "appliesToTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "bindingAtEarliestStart": {
+              "types": [
+                "boolean"
+              ],
+              "required": true
+            },
+            "constraintId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "instant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "const": "+08:00"
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "calculationPrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "enum": [
+                    "second"
+                  ],
+                  "required": true,
+                  "const": "second"
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "kind": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "revisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceArtifactRef": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "strength": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:constraintId",
+        "unique": true,
+        "required": true
+      },
+      "effectiveRelationships": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "kind": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "lagCalendarId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "lagSeconds": {
+              "types": [
+                "integer"
+              ],
+              "required": true
+            },
+            "predecessorTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "relationId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "revisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "successorTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:relationId",
+        "unique": true,
+        "required": true
+      },
+      "evidenceRecords": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "boundInstant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "const": "+08:00"
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "calculationPrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "enum": [
+                    "second"
+                  ],
+                  "required": true,
+                  "const": "second"
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "calendarId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "calendarRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "constraintId": {
+              "types": [
+                "null",
+                "string"
+              ],
+              "required": true
+            },
+            "evidenceId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "field": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "inputInstant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "const": "+08:00"
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "calculationPrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "enum": [
+                    "second"
+                  ],
+                  "required": true,
+                  "const": "second"
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "kind": {
+              "types": [
+                "string"
+              ],
+              "required": true,
+              "enum": [
+                "ProjectStartLowerBound",
+                "SNETLowerBound",
+                "FSStartLowerBound",
+                "CalendarStartAdjustment",
+                "TargetDrivenLatestEndpoint",
+                "FSLatestFinishUpperBound",
+                "CalendarFinishAdjustment",
+                "ActivityDurationRetreat",
+                "SignedCalendarDifference",
+                "DirectSuccessorFreeFloatBound",
+                "TerminalEarliestFinishBound"
+              ]
+            },
+            "lagSeconds": {
+              "types": [
+                "null",
+                "integer"
+              ],
+              "required": true
+            },
+            "relatedTaskIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "relationId": {
+              "types": [
+                "null",
+                "string"
+              ],
+              "required": true
+            },
+            "resolvedInstant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "const": "+08:00"
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "calculationPrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "enum": [
+                    "second"
+                  ],
+                  "required": true,
+                  "const": "second"
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "scopeId": {
+              "types": [
+                "null",
+                "string"
+              ],
+              "required": true
+            },
+            "seconds": {
+              "types": [
+                "null",
+                "integer"
+              ],
+              "required": true
+            },
+            "sourceRecordId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "sourceRevisionId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "taskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:evidenceId",
+        "unique": true,
+        "required": true
+      },
+      "excludedSemantics": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [],
+          "emptyOnly": true
+        },
+        "ordering": "string-set",
+        "unique": true,
+        "required": true
+      },
+      "projectId": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "resultSchemaVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "ScheduleCalculationResult@1.1.0"
+      },
+      "rulesVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "CORE-M0-01-A2-RULES@1.0.0"
+      },
+      "scheduleVersionId": {
+        "types": [
+          "string"
+        ],
+        "required": true
+      },
+      "scopeResults": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "properties": {
+            "anchorBasis": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "diagnostics": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "affectedCalendarIds": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  },
+                  "affectedRelationIds": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  },
+                  "affectedTaskIds": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  },
+                  "code": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true,
+                    "enum": [
+                      "A2_TARGET_SHORTFALL",
+                      "A2_UNSUPPORTED_SEMANTIC",
+                      "A2_INVALID_REFERENCE_OR_CYCLE",
+                      "A2_CALENDAR_COVERAGE",
+                      "A2_FREE_FLOAT_BOUND_UNPROVEN",
+                      "A2_PRECISION_UNSUPPORTED",
+                      "A2_INCONSISTENT_INPUT"
+                    ]
+                  },
+                  "diagnosticId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "scopeId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "severity": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true,
+                    "enum": [
+                      "Error",
+                      "Warning",
+                      "Advisory"
+                    ]
+                  },
+                  "sourceRecordIds": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ordering": "key:diagnosticId",
+              "unique": true,
+              "required": true
+            },
+            "drivingPaths": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "relationIds": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "sequence",
+                    "unique": true,
+                    "required": true
+                  },
+                  "taskIds": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "sequence",
+                    "unique": true,
+                    "required": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ordering": "path-set:taskIds,relationIds",
+              "unique": true,
+              "required": true
+            },
+            "earliestAchievableInstant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "const": "+08:00"
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "calculationPrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "enum": [
+                    "second"
+                  ],
+                  "required": true,
+                  "const": "second"
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "milestones": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [],
+                "emptyOnly": true
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "outOfScopeTaskIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "scopeClosureRelationIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "scopeId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "scopeMembershipTaskIds": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              },
+              "ordering": "string-set",
+              "unique": true,
+              "required": true
+            },
+            "targetEndpoint": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "targetInstant": {
+              "types": [
+                "object"
+              ],
+              "properties": {
+                "localDateTime": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                },
+                "originalOffset": {
+                  "types": [
+                    "string"
+                  ],
+                  "required": true,
+                  "const": "+08:00"
+                },
+                "utcEpochSeconds": {
+                  "types": [
+                    "integer"
+                  ],
+                  "required": true
+                },
+                "calculationPrecision": {
+                  "types": [
+                    "string"
+                  ],
+                  "enum": [
+                    "second"
+                  ],
+                  "required": true,
+                  "const": "second"
+                }
+              },
+              "additionalProperties": false,
+              "required": true
+            },
+            "targetSource": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "targetTaskId": {
+              "types": [
+                "string"
+              ],
+              "required": true
+            },
+            "tasks": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "properties": {
+                  "activityRevisionId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "backwardEvidence": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  },
+                  "calendarId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "calendarRevisionId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "durationSeconds": {
+                    "types": [
+                      "integer"
+                    ],
+                    "required": true
+                  },
+                  "ef": {
+                    "types": [
+                      "object"
+                    ],
+                    "properties": {
+                      "localDateTime": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true,
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                      },
+                      "originalOffset": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true,
+                        "const": "+08:00"
+                      },
+                      "utcEpochSeconds": {
+                        "types": [
+                          "integer"
+                        ],
+                        "required": true
+                      },
+                      "calculationPrecision": {
+                        "types": [
+                          "string"
+                        ],
+                        "enum": [
+                          "second"
+                        ],
+                        "required": true,
+                        "const": "second"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  },
+                  "es": {
+                    "types": [
+                      "object"
+                    ],
+                    "properties": {
+                      "localDateTime": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true,
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+                      },
+                      "originalOffset": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true,
+                        "const": "+08:00"
+                      },
+                      "utcEpochSeconds": {
+                        "types": [
+                          "integer"
+                        ],
+                        "required": true
+                      },
+                      "calculationPrecision": {
+                        "types": [
+                          "string"
+                        ],
+                        "enum": [
+                          "second"
+                        ],
+                        "required": true,
+                        "const": "second"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  },
+                  "finishFloatSeconds": {
+                    "types": [
+                      "null",
+                      "integer"
+                    ],
+                    "required": true
+                  },
+                  "floatChecks": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  },
+                  "forwardEvidence": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "ordering": "string-set",
+                    "unique": true,
+                    "required": true
+                  },
+                  "freeFloatSeconds": {
+                    "types": [
+                      "null",
+                      "integer"
+                    ],
+                    "required": true
+                  },
+                  "lf": {
+                    "types": [
+                      "null",
+                      "object"
+                    ],
+                    "properties": {
+                      "localDateTime": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "originalOffset": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "utcEpochSeconds": {
+                        "types": [
+                          "integer"
+                        ],
+                        "required": true
+                      },
+                      "calculationPrecision": {
+                        "types": [
+                          "string"
+                        ],
+                        "enum": [
+                          "second"
+                        ],
+                        "required": true
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  },
+                  "ls": {
+                    "types": [
+                      "null",
+                      "object"
+                    ],
+                    "properties": {
+                      "localDateTime": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "originalOffset": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "utcEpochSeconds": {
+                        "types": [
+                          "integer"
+                        ],
+                        "required": true
+                      },
+                      "calculationPrecision": {
+                        "types": [
+                          "string"
+                        ],
+                        "enum": [
+                          "second"
+                        ],
+                        "required": true
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  },
+                  "nodeKind": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "nullReasons": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "object"
+                      ],
+                      "properties": {
+                        "code": {
+                          "types": [
+                            "string"
+                          ],
+                          "required": true,
+                          "enum": [
+                            "OutOfScope",
+                            "CalendarCoverageInsufficient",
+                            "NoFiniteFreeFloatBound",
+                            "UnsupportedSemantic",
+                            "ComputationUnavailable"
+                          ]
+                        },
+                        "field": {
+                          "types": [
+                            "string"
+                          ],
+                          "required": true
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "ordering": "key:field",
+                    "unique": true,
+                    "required": true
+                  },
+                  "originalDuration": {
+                    "types": [
+                      "object"
+                    ],
+                    "properties": {
+                      "projectMinutesPerWorkingDay": {
+                        "types": [
+                          "integer"
+                        ],
+                        "required": true
+                      },
+                      "sourceFieldPath": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourcePrecision": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourceRecordId": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "sourceRevisionId": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "unit": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      },
+                      "value": {
+                        "types": [
+                          "string"
+                        ],
+                        "required": true
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": true
+                  },
+                  "scopeMembership": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true,
+                    "enum": [
+                      "InScope",
+                      "OutOfScope"
+                    ]
+                  },
+                  "sourceRecordId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "sourceRevisionId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "startFloatSeconds": {
+                    "types": [
+                      "null",
+                      "integer"
+                    ],
+                    "required": true
+                  },
+                  "taskId": {
+                    "types": [
+                      "string"
+                    ],
+                    "required": true
+                  },
+                  "totalFloatSeconds": {
+                    "types": [
+                      "null",
+                      "integer"
+                    ],
+                    "required": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "ordering": "key:taskId",
+              "unique": true,
+              "required": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "ordering": "key:scopeId",
+        "unique": true,
+        "required": true
+      },
+      "supportProfileId": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "BASELINE-CORE-A2"
+      },
+      "supportProfileVersion": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "1.0.0"
+      },
+      "timeBasis": {
+        "types": [
+          "string"
+        ],
+        "required": true,
+        "const": "BaselineNetwork"
+      },
+      "unsupportedSemantics": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "string"
+          ]
+        },
+        "ordering": "string-set",
+        "unique": true,
+        "required": true
+      }
+    },
+    "additionalProperties": false
+  }
+}

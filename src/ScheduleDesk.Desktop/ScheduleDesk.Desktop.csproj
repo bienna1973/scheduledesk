@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><ApplicationManifest>app.manifest</ApplicationManifest><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><ProjectReference Include="../ScheduleDesk.Application/ScheduleDesk.Application.csproj"/><ProjectReference Include="../ScheduleDesk.Persistence/ScheduleDesk.Persistence.csproj"/></ItemGroup><ItemGroup>
+<Content Include="../../docs/golden-fixtures/frozen-1.0.1/GD-001/*.json"><Link>CpmDemo/A1/GD-001/%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+<Content Include="../../docs/golden-fixtures/frozen-1.0.1/GD-044-v1/*.json"><Link>CpmDemo/A1/GD-044-v1/%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+<Content Include="../../docs/golden-fixtures/frozen-1.1.0/GD-016b/*.json"><Link>CpmDemo/A2/GD-016b/%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+<Content Include="../../docs/golden-fixtures/frozen-1.1.0/GD-026-2/*.json"><Link>CpmDemo/A2/GD-026-2/%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+<Content Include="../../docs/contracts/a2-1.1.0/CORE-CANONICAL-1.1.0-REGISTRY.json"><Link>CpmDemo/A2/hash-registry.json</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+</ItemGroup></Project>

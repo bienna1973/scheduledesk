@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScheduleDesk.Application/ScheduleDesk.Application.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+    <EmbeddedResource Include="Migrations/001_InitialSchema.sql" />
+    <EmbeddedResource Include="Migrations/002_ControlledBaselineV0.sql" />
+    <EmbeddedResource Include="Migrations/003_ActualsAndF1Snapshots.sql" />
+  </ItemGroup>
+</Project>

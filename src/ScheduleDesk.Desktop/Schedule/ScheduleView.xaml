@@ -1,0 +1,289 @@
+<UserControl x:Class="ScheduleDesk.Desktop.Schedule.ScheduleView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:domain="clr-namespace:ScheduleDesk.Domain;assembly=ScheduleDesk.Domain"
+ xmlns:application="clr-namespace:ScheduleDesk.Application;assembly=ScheduleDesk.Application"
+ xmlns:local="clr-namespace:ScheduleDesk.Desktop.Schedule"
+ FontFamily="{DynamicResource UIFont}" Background="{DynamicResource Ux13Canvas}">
+ <UserControl.Resources>
+  <local:HasChildrenVisibilityConverter x:Key="HasChildrenVisibility"/>
+  <local:WbsIndentConverter x:Key="WbsIndentConverter"/>
+  <local:CountToVisibilityConverter x:Key="EmptyCountVisibility"/>
+  <BooleanToVisibilityConverter x:Key="BooleanVisibility"/>
+  <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Padding" Value="9,5"/><Setter Property="MinHeight" Value="30"/>
+   <Setter Property="FontSize" Value="11"/>
+  </Style>
+  <Style x:Key="ToolbarAction" TargetType="Button" BasedOn="{StaticResource QuietButton}">
+   <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="{DynamicResource Ux13Ink}"/><Setter Property="BorderBrush" Value="White"/>
+  </Style>
+  <Style x:Key="GanttZoomButton" TargetType="Button" BasedOn="{StaticResource QuietButton}">
+   <Setter Property="Padding" Value="4,2"/><Setter Property="MinHeight" Value="24"/><Setter Property="MinWidth" Value="22"/>
+   <Setter Property="FontSize" Value="10"/><Setter Property="BorderBrush" Value="#D7E0E4"/><Setter Property="Background" Value="White"/>
+  </Style>
+  <Style x:Key="ScheduleGridHeader" TargetType="DataGridColumnHeader">
+   <Setter Property="Background" Value="{DynamicResource Ux13Mist}"/><Setter Property="Foreground" Value="{DynamicResource Ux13Steel}"/>
+   <Setter Property="FontWeight" Value="Bold"/><Setter Property="FontSize" Value="11"/>
+   <Setter Property="Padding" Value="6,6"/><Setter Property="MinHeight" Value="36"/><Setter Property="BorderBrush" Value="{DynamicResource Ux13Line}"/>
+   <Setter Property="BorderThickness" Value="0,0,0,2"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+  </Style>
+  <Style x:Key="ScheduleGridCell" TargetType="DataGridCell">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Padding" Value="4,3"/><Setter Property="BorderThickness" Value="0,0,0,1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Ux13Line}"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FontSize" Value="10.5"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Trigger></Style.Triggers>
+  </Style>
+  <Style x:Key="ScheduleGridRow" TargetType="DataGridRow">
+    <Setter Property="Height" Value="46"/><Setter Property="MinHeight" Value="46"/><Setter Property="Background" Value="White"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Ux13Line}"/><Setter Property="BorderThickness" Value="0,0,0,1"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding Depth}" Value="0"><Setter Property="Background" Value="{DynamicResource WbsDepth0}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger>
+    <DataTrigger Binding="{Binding Depth}" Value="1"><Setter Property="Background" Value="{DynamicResource WbsDepth1}"/></DataTrigger>
+    <DataTrigger Binding="{Binding Depth}" Value="2"><Setter Property="Background" Value="{DynamicResource WbsDepth2}"/></DataTrigger>
+    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F1F8F8"/></Trigger>
+    <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#E0F1F1"/><Setter Property="BorderBrush" Value="#15999C"/><Setter Property="BorderThickness" Value="3,0,0,1"/></Trigger>
+    <DataTrigger Binding="{Binding IsCurrentSelection}" Value="True"><Setter Property="Background" Value="#E0F1F1"/><Setter Property="BorderBrush" Value="#15999C"/><Setter Property="BorderThickness" Value="3,0,0,1"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="WbsExpandButton" TargetType="Button" BasedOn="{StaticResource QuietButton}">
+   <Setter Property="Padding" Value="0"/><Setter Property="MinHeight" Value="20"/><Setter Property="Width" Value="20"/>
+   <Setter Property="Height" Value="20"/><Setter Property="Background" Value="#F3F6F7"/><Setter Property="BorderBrush" Value="#D9E2E6"/>
+   <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="Bold"/>
+  </Style>
+ </UserControl.Resources>
+  <Grid x:Name="ScheduleRootGrid" Margin="{DynamicResource ScheduleWorkspaceSpacing}" Background="{DynamicResource Ux13Canvas}">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="6"/><RowDefinition Height="Auto" MinHeight="62" MaxHeight="360"/></Grid.RowDefinitions>
+  <StackPanel Grid.Row="0" Margin="0,4,0,8">
+   <TextBlock Text="MASTER SCHEDULE / WBS + GANTT" FontSize="10" Foreground="{DynamicResource Muted}"/>
+   <TextBlock Text="进度计划工作台" FontSize="24" FontWeight="Bold" Margin="0,2,0,0"/>
+   <TextBlock Text="任务与WBS结构 · Mock演示数据" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+  </StackPanel>
+   <Grid Grid.Row="1" Margin="0,0,0,10" Background="{DynamicResource Ux13Navy}">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <TextBlock Text="任务管理 / WBS 作业台" FontSize="14" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="12,0,0,0"/>
+     <Border Background="#22515A" CornerRadius="0" Padding="8,5" Margin="12,0,0,0"><TextBlock Text="MOCK · 只读演示" FontSize="10" FontWeight="SemiBold" Foreground="#D7F0EE"/></Border>
+     <TextBlock Text="{Binding TaskCount,StringFormat=任务总数：{0}}" FontSize="11" Foreground="#CFDCE2" Margin="12,0,0,0" VerticalAlignment="Center"/>
+   </StackPanel>
+   <StackPanel Grid.Column="1" Orientation="Horizontal">
+     <Button Style="{StaticResource ToolbarAction}" Content="展开全部" Command="{Binding ExpandAllCommand}" Margin="0,0,6,0"/>
+     <Button Style="{StaticResource ToolbarAction}" Content="折叠全部" Command="{Binding CollapseAllCommand}" Margin="0,0,8,0"/>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Row="2" MinHeight="270">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition x:Name="TaskColumn" Width="38*" MinWidth="276"/>
+    <ColumnDefinition Width="6"/>
+    <ColumnDefinition Width="62*" MinWidth="240"/>
+   </Grid.ColumnDefinitions>
+    <Border x:Name="WbsPanel" Grid.Column="0" Background="White" BorderThickness="0" CornerRadius="0" ClipToBounds="True">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid Background="{DynamicResource Ux13Mist}" Margin="0" MinHeight="44">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="140"/><ColumnDefinition Width="7"/></Grid.ColumnDefinitions>
+      <TextBox x:Name="TaskSearch" Grid.Column="0" Margin="10,6,7,6" Padding="8,4" VerticalContentAlignment="Center" FontSize="11" BorderBrush="#DDE5E8" Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}" ToolTip="按WBS编号或任务名称搜索" AutomationProperties.Name="搜索任务编号或名称"/>
+      <ComboBox x:Name="StatusFilterPicker" Grid.Column="1" Margin="0,6,4,6" Padding="6,3" FontSize="11" SelectedIndex="0" SelectionChanged="OnStatusFilterChanged" AutomationProperties.Name="按任务状态筛选">
+       <ComboBoxItem Content="全部状态" Tag=""/><ComboBoxItem Content="未开始" Tag="NotStarted"/><ComboBoxItem Content="进行中" Tag="InProgress"/><ComboBoxItem Content="有风险" Tag="AtRisk"/><ComboBoxItem Content="已完成" Tag="Complete"/>
+      </ComboBox>
+     </Grid>
+     <DataGrid x:Name="TaskGrid" Grid.Row="1" ItemsSource="{Binding VisibleRows}" IsSynchronizedWithCurrentItem="False" SelectionChanged="OnTaskSelectionChanged" Loaded="OnTaskGridLoaded" SizeChanged="OnTaskGridSizeChanged" ScrollViewer.ScrollChanged="OnTaskGridScrollChanged" ColumnHeaderHeight="36" RowHeight="46"
+      AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" BorderThickness="0"
+      SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EDF1F3"
+      Focusable="True" IsTabStop="True" KeyboardNavigation.TabNavigation="Once"
+      RowHeaderWidth="0" ColumnHeaderStyle="{StaticResource ScheduleGridHeader}" CellStyle="{StaticResource ScheduleGridCell}" RowStyle="{StaticResource ScheduleGridRow}"
+      EnableRowVirtualization="True" EnableColumnVirtualization="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLength="0"
+      ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="WBS任务表">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="WBS" Binding="{Binding WbsCode}" Width="50" MinWidth="42"/>
+       <DataGridTemplateColumn Header="任务 / 类型" Width="*" MinWidth="60">
+        <DataGridTemplateColumn.CellTemplate><DataTemplate>
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Button Style="{StaticResource WbsExpandButton}" Content="{Binding ExpandGlyph}" IsEnabled="{Binding HasChildren}" Visibility="{Binding HasChildren,Converter={StaticResource HasChildrenVisibility}}"
+           Command="{Binding DataContext.ToggleExpandCommand,RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding TaskId}"
+           VerticalAlignment="Center" ToolTip="展开或折叠下级任务" AutomationProperties.Name="展开或折叠下级任务"/>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{Binding Depth,Converter={StaticResource WbsIndentConverter}}">
+           <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="Medium" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+           <TextBlock Text="{Binding KindLabel}" FontSize="9" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+          </StackPanel>
+         </Grid>
+        </DataTemplate></DataGridTemplateColumn.CellTemplate>
+       </DataGridTemplateColumn>
+       <DataGridTextColumn Header="工期" Binding="{Binding PlannedDurationDays,StringFormat={}{0:0.#}d}" Width="38" MinWidth="30"/>
+       <DataGridTemplateColumn Header="计划日期" Width="78" MinWidth="62">
+        <DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel VerticalAlignment="Center">
+         <TextBlock Text="{Binding PlannedStartLabel}" FontSize="9.5"/><TextBlock Text="{Binding PlannedFinishLabel}" FontSize="9.5" Foreground="{DynamicResource Muted}" Margin="0,3,0,0"/>
+        </StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate>
+       </DataGridTemplateColumn>
+       <DataGridTextColumn Header="完成" Binding="{Binding PercentLabel}" Width="40" MinWidth="30"/>
+       <DataGridTemplateColumn Header="状态" Width="46" MinWidth="36">
+        <DataGridTemplateColumn.CellTemplate><DataTemplate><Border CornerRadius="3" Padding="5,3" HorizontalAlignment="Left">
+         <Border.Style><Style TargetType="Border"><Setter Property="Background" Value="#EEF2F4"/><Style.Triggers>
+          <DataTrigger Binding="{Binding Status}" Value="{x:Static domain:ScheduleTaskStatus.Complete}"><Setter Property="Background" Value="#E5F3EE"/></DataTrigger>
+          <DataTrigger Binding="{Binding Status}" Value="{x:Static domain:ScheduleTaskStatus.InProgress}"><Setter Property="Background" Value="#E7F2F5"/></DataTrigger>
+          <DataTrigger Binding="{Binding Status}" Value="{x:Static domain:ScheduleTaskStatus.AtRisk}"><Setter Property="Background" Value="#FBECE9"/></DataTrigger>
+         </Style.Triggers></Style></Border.Style>
+         <TextBlock Text="{Binding StatusLabel}" FontSize="9.5" TextWrapping="NoWrap"/>
+        </Border></DataTemplate></DataGridTemplateColumn.CellTemplate>
+       </DataGridTemplateColumn>
+      </DataGrid.Columns>
+     </DataGrid>
+     <Border Grid.Row="2" Height="{x:Static SystemParameters.HorizontalScrollBarHeight}" Background="#F8FAFB"/>
+    </Grid>
+   </Border>
+   <GridSplitter x:Name="WbsSplitter" Grid.Column="1" Width="6" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="Transparent" ShowsPreview="True" Cursor="SizeWE" ToolTip="拖动调整WBS与甘特预留区域比例" AutomationProperties.Name="调整左右工作区宽度"><GridSplitter.Template><ControlTemplate TargetType="GridSplitter"><Border Background="Transparent"><Border Width="2" HorizontalAlignment="Center" Background="#DCE4E8" CornerRadius="1"/></Border></ControlTemplate></GridSplitter.Template></GridSplitter>
+    <Border x:Name="GanttPanel" Grid.Column="2" Background="{DynamicResource GanttSurface}" BorderThickness="0" CornerRadius="0" ClipToBounds="True" SizeChanged="OnGanttPanelSizeChanged">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="36"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Grid Grid.Row="0" Background="{DynamicResource Ux13Steel}">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <TextBlock x:Name="GanttWorkspaceLabel" Text="时间轴控制 / GANTT · MOCK" FontSize="11" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="12,0"/>
+      <StackPanel x:Name="GanttToolbar" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+       <Button x:Name="GanttZoomOut" Style="{StaticResource GanttZoomButton}" Content="−" Click="OnGanttZoomOut" ToolTip="缩小时间刻度（Ctrl+滚轮向下）" AutomationProperties.Name="甘特时间缩小"/>
+       <TextBlock x:Name="GanttScaleLabel" Text="5 DIP/日" FontSize="9" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="5,0" ToolTip="当前水平缩放比例，DIP/日"/>
+       <Button x:Name="GanttZoomIn" Style="{StaticResource GanttZoomButton}" Content="＋" Click="OnGanttZoomIn" ToolTip="放大时间刻度（Ctrl+滚轮向上）" AutomationProperties.Name="甘特时间放大"/>
+       <Border Width="1" Height="18" Background="#D5DEE2" Margin="5,0"/>
+       <Button x:Name="ScaleDayButton" Tag="Day" Width="22" Style="{StaticResource GanttZoomButton}" Content="日" Click="OnGanttPreset" ToolTip="按日查看"/>
+       <Button x:Name="ScaleWeekButton" Tag="Week" Width="22" Style="{StaticResource GanttZoomButton}" Content="周" Click="OnGanttPreset" ToolTip="按周查看"/>
+       <Button x:Name="ScaleMonthButton" Tag="Month" Width="22" Style="{StaticResource GanttZoomButton}" Content="月" Click="OnGanttPreset" ToolTip="按月查看"/>
+       <Button x:Name="ScaleQuarterButton" Tag="Quarter" Width="22" Style="{StaticResource GanttZoomButton}" Content="季" Click="OnGanttPreset" ToolTip="按季度查看"/>
+       <Button x:Name="GanttFitProject" Style="{StaticResource GanttZoomButton}" Content="适应项目" Click="OnGanttFitProject" Margin="6,0,0,0"/>
+       <Border Width="1" Height="18" Background="#D5DEE2" Margin="5,0"/>
+      </StackPanel>
+     </Grid>
+     <ScrollViewer x:Name="GanttAxisScroll" Grid.Row="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" CanContentScroll="False" Focusable="False">
+      <ScrollViewer.Margin><Thickness Right="{x:Static SystemParameters.VerticalScrollBarWidth}"/></ScrollViewer.Margin>
+      <local:GanttChartSurface x:Name="GanttAxis" AxisOnly="True" RangeRows="{Binding AllRows}" DataDate="{Binding DataDate}" PixelsPerDay="{Binding PixelsPerDay,ElementName=GanttSurface}" IsHitTestVisible="False"/>
+     </ScrollViewer>
+     <ScrollViewer x:Name="GanttScroll" Grid.Row="2" ScrollChanged="OnGanttScrollChanged" PreviewMouseWheel="OnGanttPreviewMouseWheel" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Auto" CanContentScroll="False" Background="White" AutomationProperties.Name="原生WPF甘特图时间与任务视图">
+      <local:GanttChartSurface x:Name="GanttSurface" ShowAxis="False" TaskInvoked="OnGanttTaskInvoked" Rows="{Binding GanttRows}" RangeRows="{Binding AllRows}" Relationships="{Binding Relations}" RelationshipMode="{Binding RelationshipMode}" SelectedTaskId="{Binding SelectedTaskId}" DataDate="{Binding DataDate}" PixelsPerDay="{DynamicResource GanttDefaultPixelsPerDay}" Focusable="False"/>
+     </ScrollViewer>
+    </Grid>
+   </Border>
+  </Grid>
+  <GridSplitter x:Name="InspectorSplitter" Grid.Row="3" Height="6" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" DragCompleted="OnInspectorSplitterDragCompleted" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="Transparent" ShowsPreview="True" Cursor="SizeNS" Visibility="{Binding Inspector.IsExpanded,Converter={StaticResource BooleanVisibility}}" ToolTip="拖动调整Activity Inspector高度" AutomationProperties.Name="调整Activity Inspector高度">
+   <GridSplitter.Template><ControlTemplate TargetType="GridSplitter"><Border Background="Transparent"><Border Height="2" VerticalAlignment="Center" Background="#DCE4E8" CornerRadius="1"/></Border></ControlTemplate></GridSplitter.Template>
+  </GridSplitter>
+   <Border x:Name="ActivityInspectorPanel" Grid.Row="4" SizeChanged="OnInspectorPanelSizeChanged" Background="{DynamicResource Ux13Mist}" BorderThickness="0" CornerRadius="0" Margin="0,4,0,0" ClipToBounds="True" AutomationProperties.Name="Activity Inspector只读任务详情">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+    <Grid Grid.Row="0" Background="{DynamicResource Ux13Navy}" Margin="0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center" Margin="12,0,8,0">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="ACTIVITY INSPECTOR" FontSize="10" FontWeight="Bold" Foreground="#9BB8C5" VerticalAlignment="Center" Margin="0,0,9,0"/>
+        <Border Background="#22515A" CornerRadius="0" Padding="7,3"><TextBlock Text="MOCK · 只读" FontSize="9" FontWeight="SemiBold" Foreground="#D7F0EE"/></Border>
+        <TextBlock Text="{Binding Inspector.WbsCode}" FontSize="10" FontWeight="Bold" Foreground="White" Margin="9,0,0,0" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding Inspector.KindLabel}" FontSize="9" Foreground="#C8D8DF" Margin="8,0,0,0" VerticalAlignment="Center"/>
+        <TextBlock Text="{Binding Inspector.StatusLabel}" FontSize="9" FontWeight="Bold" Foreground="White" Margin="8,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+       <TextBlock x:Name="TaskSelectionSummary" Text="{Binding Inspector.CollapsedSummary}" FontSize="12" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" AutomationProperties.Name="当前任务上下文"/>
+       <TextBlock x:Name="TaskLocateFeedback" FontSize="8.5" Foreground="#C8D8DF" Visibility="Collapsed" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+      <Button x:Name="RelatedRollingTasksHeaderButton" Content="{Binding Inspector.RelatedRollingTaskCountLabel}" Style="{StaticResource QuietButton}" Click="OnShowRelatedRollingTasks" IsEnabled="{Binding Inspector.HasRelatedRollingTasks}" Margin="0,0,5,0" ToolTip="在任务详情中查看并导航到全部关联的三周执行项"/>
+      <Button x:Name="PendingShowAndLocateButton" Content="显示并定位" Style="{StaticResource QuietButton}" Click="OnConfirmPendingLocate" Visibility="Collapsed" ToolTip="确认后临时调整必要筛选，展开目标祖先并定位" Margin="0,0,5,0"/>
+      <Button x:Name="CancelPendingLocateButton" Content="取消" Style="{StaticResource QuietButton}" Click="OnCancelPendingLocate" Visibility="Collapsed" Margin="0,0,5,0"/>
+      <Button x:Name="RestorePreviousFiltersButton" Content="恢复原筛选" Style="{StaticResource QuietButton}" Click="OnRestorePreviousFilters" Visibility="{Binding HasRestorableFilterState,Converter={StaticResource BooleanVisibility}}" ToolTip="恢复定位前保存的搜索与状态筛选" Margin="0,0,5,0"/>
+      <Button x:Name="RevealLocateTaskButton" Content="显示并定位" Style="{StaticResource QuietButton}" Click="OnRevealLocateTask" Visibility="{Binding IsSelectedHidden,Converter={StaticResource BooleanVisibility}}" ToolTip="请求显示并定位当前选择的隐藏任务" Margin="0,0,6,0"/>
+      <Button x:Name="LocateTaskButton" Content="定位到任务" Style="{StaticResource QuietButton}" Click="OnLocateTask" IsEnabled="{Binding HasSelectedTask}" ToolTip="保留当前时间比例，展开必要祖先并定位；不清除筛选"/>
+     </StackPanel>
+     <Button x:Name="InspectorToggle" Grid.Column="2" Content="{Binding Inspector.ExpandButtonLabel}" Style="{StaticResource QuietButton}" Click="OnInspectorToggle" Margin="0,0,10,0" VerticalAlignment="Center" ToolTip="展开或折叠任务详情"/>
+    </Grid>
+    <Grid x:Name="InspectorDetailsGrid" Grid.Row="1" Visibility="{Binding Inspector.IsExpanded,Converter={StaticResource BooleanVisibility}}" Margin="14,10,14,12">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.12*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Border Grid.Column="0" Background="White" BorderThickness="0" CornerRadius="0" Padding="15,11" Margin="0,0,10,0">
+      <ScrollViewer x:Name="InspectorTaskInfoScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+       <StackPanel>
+        <TextBlock Text="{Binding Inspector.Name}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding Inspector.TaskIdLine}" FontSize="9" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+        <TextBlock Text="{Binding Inspector.ParentLabel,StringFormat=上级：{0}}" FontSize="9.5" Foreground="{DynamicResource Ink}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+        <TextBlock Text="{Binding Inspector.PlannedStartLabel,StringFormat=计划开始：{0}}" FontSize="9.5" Foreground="{DynamicResource Ink}" Margin="0,5,0,0"/>
+        <TextBlock Text="{Binding Inspector.PlannedFinishLabel,StringFormat=计划完成：{0}}" FontSize="9.5" Foreground="{DynamicResource Ink}" Margin="0,2,0,0"/>
+        <TextBlock Text="{Binding Inspector.PlanLine}" FontSize="9.5" Foreground="{DynamicResource Ink}" Margin="0,2,0,0"/>
+        <TextBlock Text="{Binding Inspector.ProgressLine}" FontSize="9.5" Foreground="{DynamicResource Ink}" Margin="0,2,0,0"/>
+        <TextBlock Text="主要施工内容" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource Muted}" Margin="0,7,0,1"/>
+        <TextBlock Text="{Binding Inspector.WorkContent}" FontSize="9.5" Foreground="{DynamicResource Ink}" TextWrapping="Wrap"/>
+        <TextBlock Text="施工范围" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource Muted}" Margin="0,6,0,1"/>
+        <TextBlock Text="{Binding Inspector.WorkScope}" FontSize="9.5" Foreground="{DynamicResource Ink}"/>
+        <DockPanel Margin="0,10,0,4">
+         <TextBlock Text="{Binding Inspector.RelatedRollingTaskCountLabel}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
+         <TextBlock DockPanel.Dock="Right" Text="MOCK · 只读" FontSize="8" Foreground="{DynamicResource Muted}"/>
+        </DockPanel>
+        <ScrollViewer x:Name="RelatedRollingTasksScroll" MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+         <ItemsControl x:Name="RelatedRollingTasksList" ItemsSource="{Binding Inspector.RelatedRollingTasks}">
+          <ItemsControl.ItemTemplate><DataTemplate>
+           <Button Tag="{Binding Id}" Click="OnRelatedRollingTaskLocate" HorizontalContentAlignment="Stretch" Background="White" BorderThickness="0" Padding="5,4" Margin="0,0,0,3" ToolTip="按稳定 RollingTaskId 切换并选中执行任务" AutomationProperties.Name="查看关联三周任务">
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+             <StackPanel><TextBlock Text="{Binding Name}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextTrimming="CharacterEllipsis"/><TextBlock FontSize="8.5" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"><Run Text="Week "/><Run Text="{Binding WeekNumber,Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding ResponsibleParty,Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding StatusLabel,Mode=OneWay}"/></TextBlock></StackPanel>
+             <TextBlock Grid.Column="1" Text="查看" FontSize="9" FontWeight="SemiBold" Foreground="{DynamicResource Ux13Blue}" VerticalAlignment="Center" Margin="7,0,2,0"/>
+            </Grid>
+           </Button>
+          </DataTemplate></ItemsControl.ItemTemplate>
+         </ItemsControl>
+        </ScrollViewer>
+       </StackPanel>
+      </ScrollViewer>
+     </Border>
+     <Border Grid.Column="1" Background="#EFF3F5" BorderThickness="0" CornerRadius="0" Padding="12,9" Margin="0,0,10,0">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5"><TextBlock Text="直接紧前" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ink}"/><TextBlock Text="{Binding Inspector.Predecessors.Count,StringFormat='{}{0}项'}" FontSize="9" Foreground="{DynamicResource Muted}" Margin="5,0,0,0"/></StackPanel>
+       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Inspector.Predecessors}">
+         <ItemsControl.ItemTemplate><DataTemplate>
+          <Border Background="White" BorderThickness="0" CornerRadius="0" Padding="8,6" Margin="0,0,0,4">
+           <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+             <TextBlock Text="{Binding DisplayLabel}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayLabel}"/>
+             <TextBlock FontSize="9" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"><Run Text="{Binding RelationType,Mode=OneWay}"/><Run Text="  ·  Lag "/><Run Text="{Binding LagLabel,Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding ScopeLabel,Mode=OneWay}"/></TextBlock>
+             <TextBlock Text="{Binding VisibilityLabel}" FontSize="8.5" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="1" Tag="{Binding RelatedTaskId}" Content="定位" Padding="5,1" MinHeight="22" MinWidth="34" FontSize="9" VerticalAlignment="Center" Margin="5,0,0,0" Click="OnInspectorRelationLocate" AutomationProperties.Name="定位关联任务" ToolTip="按稳定TaskId选中并定位此关系工作项"/>
+           </Grid>
+          </Border>
+         </DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </ScrollViewer>
+       <TextBlock Text="无直接紧前关系" FontSize="9.5" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding Inspector.Predecessors.Count,Converter={StaticResource EmptyCountVisibility}}"/>
+      </DockPanel>
+     </Border>
+     <Border Grid.Column="2" Background="#E3EBEF" BorderThickness="0" CornerRadius="0" Padding="12,9">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5"><TextBlock Text="直接紧后" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Ink}"/><TextBlock Text="{Binding Inspector.Successors.Count,StringFormat='{}{0}项'}" FontSize="9" Foreground="{DynamicResource Muted}" Margin="5,0,0,0"/></StackPanel>
+       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Inspector.Successors}">
+         <ItemsControl.ItemTemplate><DataTemplate>
+          <Border Background="White" BorderThickness="0" CornerRadius="0" Padding="8,6" Margin="0,0,0,4">
+           <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+             <TextBlock Text="{Binding Name}" FontSize="9.5" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextTrimming="CharacterEllipsis" ToolTip="{Binding WbsCode}"/>
+             <TextBlock FontSize="9" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"><Run Text="{Binding WbsCode,Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding RelationType,Mode=OneWay}"/><Run Text="  ·  Lag "/><Run Text="{Binding LagLabel,Mode=OneWay}"/></TextBlock>
+             <TextBlock Text="{Binding ScopeLabel}" FontSize="8.5" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+             <TextBlock Text="{Binding VisibilityLabel}" FontSize="8.5" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Button Grid.Column="1" Tag="{Binding RelatedTaskId}" Content="定位" Padding="5,1" MinHeight="22" MinWidth="34" FontSize="9" VerticalAlignment="Center" Margin="5,0,0,0" Click="OnInspectorRelationLocate" AutomationProperties.Name="定位关联任务" ToolTip="按稳定TaskId选中并定位此关系工作项"/>
+           </Grid>
+          </Border>
+         </DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </ScrollViewer>
+       <TextBlock Text="无直接紧后关系" FontSize="9.5" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding Inspector.Successors.Count,Converter={StaticResource EmptyCountVisibility}}"/>
+      </DockPanel>
+     </Border>
+    </Grid>
+    <Grid Grid.Row="2" Visibility="{Binding Inspector.IsExpanded,Converter={StaticResource BooleanVisibility}}" Background="{DynamicResource Ux13Steel}">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="152"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <TextBlock Text="关系 · MOCK" FontSize="9" FontWeight="Bold" Foreground="#D5E2E7" VerticalAlignment="Center" Margin="10,0,8,0" ToolTip="仅显示只读Mock关系；CPM不计算，现场执行协同数据未接入。"/>
+     <ComboBox x:Name="RelationshipModePicker" Grid.Column="1" FontSize="9.5" Padding="5,2" SelectedValuePath="Tag" SelectedValue="{Binding RelationshipMode,Mode=TwoWay}" AutomationProperties.Name="甘特关系显示模式">
+      <ComboBoxItem Content="隐藏关系" Tag="{x:Static application:GanttRelationshipMode.Hidden}"/>
+      <ComboBoxItem Content="选中任务直接关系" Tag="{x:Static application:GanttRelationshipMode.SelectedTask}" ToolTip="仅显示选中任务的直接紧前、紧后关系（推荐默认）"/>
+      <ComboBoxItem Content="可见范围全部关系" Tag="{x:Static application:GanttRelationshipMode.VisibleRange}"/>
+     </ComboBox>
+     <TextBlock Grid.Column="2" Text="{Binding RelationshipStatusText,ElementName=GanttSurface}" ToolTip="{Binding RelationshipDetailsText,ElementName=GanttSurface}" FontSize="9" Foreground="#D5E2E7" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="8,0,10,0"/>
+    </Grid>
+   </Grid>
+  </Border>
+ </Grid>
+</UserControl>
